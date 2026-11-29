@@ -6,7 +6,7 @@ tags:
   - writing
   - skill
   - okf
-terms:
+x-conceptory-terms:
   - term: スタイルガイド
 generated:
   by: claude-code/claude-opus-5-5

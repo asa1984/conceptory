@@ -14,7 +14,7 @@
     "type": {
       "const": "StyleGuide"
     },
-    "vocabulary": {
+    "x-conceptory-vocabulary": {
       "description": "避ける語の一覧。conceptory okf vocabulary が textlint-rule-preset-ai-words-ja の辞書を生成する",
       "type": "array",
       "items": {

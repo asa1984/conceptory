@@ -1,12 +1,12 @@
-//! Checks `terms` in frontmatter and generates the prh dictionary (ADR 0003, Define terms in the
-//! frontmatter of the introducing document and check their spelling with textlint).
+//! Checks `x-conceptory-terms` in frontmatter and generates the prh dictionary (ADR 0003, Define
+//! terms in the frontmatter of the introducing document and check their spelling with textlint).
 
 use std::collections::BTreeMap;
 
 use serde_json::Value;
 
 use crate::{
-    bundle::{Bundle, MarkdownFile},
+    bundle::{Bundle, MarkdownFile, TERMS_KEY},
     diagnostic::Diagnostic,
 };
 
@@ -26,7 +26,7 @@ pub fn collect(bundles: &[Bundle]) -> Vec<Term<'_>> {
         .flat_map(Bundle::concepts)
         .filter(|f| !f.is_deprecated())
     {
-        let Some(Value::Array(entries)) = file.field("terms") else {
+        let Some(Value::Array(entries)) = file.field(TERMS_KEY) else {
             continue;
         };
         for entry in entries {

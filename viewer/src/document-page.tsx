@@ -40,16 +40,21 @@ const FoundDocument = ({
   return (
     <article className="mx-auto max-w-4xl">
       <Properties document={document} />
-      {document.deprecated_by !== null && (
+      {document.deprecated && (
         <Callout tone="attention">
-          この文書は{" "}
-          <a
-            className="text-accent underline"
-            href={href({ view: "document", id: document.deprecated_by })}
-          >
-            {titles(document.deprecated_by)}
-          </a>{" "}
-          によって廃止されました。
+          この文書は廃止されました。
+          {document.superseded_by !== null && (
+            <>
+              {" "}
+              <a
+                className="text-accent underline"
+                href={href({ view: "document", id: document.superseded_by })}
+              >
+                {titles(document.superseded_by)}
+              </a>{" "}
+              が置き換えています。
+            </>
+          )}
         </Callout>
       )}
       {problems.length > 0 && (

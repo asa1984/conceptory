@@ -9,12 +9,13 @@ generated:
   at: "{YYYY-MM-DDThh:mm:ss+09:00}"
 # 新しい用語を導入するときに限り書く。用語は本文の初出の箇所で太字にする。
 # avoid には別の文脈で使われにくい表記だけを書く。省略してもよい。
-# terms:
+# x-conceptory-terms:
 #   - term: "{正しい表記}"
 #     avoid:
 #       - "{避けるべき表記}"
-# 廃止されたときに限り書く。廃止を決めた ADR を bundle-relative のパスで指す。
-# deprecated-by: /adr/NNNN-title-with-dashes.md
+# 廃止されたときに限り書く。superseded_by は置き換える ADR を bundle-relative のパスで指す。
+# status: deprecated
+# superseded_by: /adr/NNNN-title-with-dashes.md
 ---
 
 # {課題と解決策を端的に表すタイトル}

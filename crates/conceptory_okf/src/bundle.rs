@@ -13,6 +13,14 @@ use crate::{
     markdown::{self, Outline},
 };
 
+/// Key of the terms that a document defines (ADR 0003, Define terms in the frontmatter of the
+/// introducing document). conceptory prefixes its own keys with `x-conceptory-` (ADR 0023, Follow
+/// OKF v0.3).
+pub const TERMS_KEY: &str = "x-conceptory-terms";
+/// Key of the words that a style guide avoids (ADR 0004, Define writing norms as style guides
+/// referenced from skills)
+pub const VOCABULARY_KEY: &str = "x-conceptory-vocabulary";
+
 pub struct Bundle {
     pub root: PathBuf,
     pub files: Vec<MarkdownFile>,
@@ -70,8 +78,9 @@ impl MarkdownFile {
         self.str_field("type")
     }
 
+    /// Whether `status` is `deprecated` (OKF v0.3 §5.4)
     pub fn is_deprecated(&self) -> bool {
-        self.field("deprecated-by").is_some()
+        self.str_field("status") == Some("deprecated")
     }
 
     /// Line number of the first line containing `needle`, or 1 if none does
@@ -161,16 +170,27 @@ fn visit(
             format!("{rel_dir}/{name}")
         };
         let path = entry.path();
-        if entry.file_type().map_err(|e| Error::io(&path, e))?.is_dir() {
+        let file_type = entry.file_type().map_err(|e| Error::io(&path, e))?;
+        if file_type.is_dir() {
             visit(root, &path, &rel, files, diagnostics)?;
         } else if path
             .extension()
             .is_some_and(|extension| extension.eq_ignore_ascii_case("md"))
+            && (!file_type.is_symlink() || links_within(root, &path))
         {
             files.push(read_file(root, rel, &path, diagnostics)?);
         }
     }
     Ok(())
+}
+
+/// Whether the symbolic link at `path` resolves to a file under `root`. OKF v0.3 §3.2 leaves out
+/// files that a link brings in from outside the bundle.
+fn links_within(root: &Path, path: &Path) -> bool {
+    match (root.canonicalize(), path.canonicalize()) {
+        (Ok(root), Ok(target)) => target.starts_with(root),
+        _ => false,
+    }
 }
 
 /// Reads one Markdown file and parses its frontmatter and body structure.

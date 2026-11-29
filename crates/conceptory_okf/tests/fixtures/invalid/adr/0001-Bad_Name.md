@@ -5,8 +5,9 @@ description: 違反を集めた ADR。
 tags:
   - invalid
 status: draft
+deprecated-by: /adr/0002-dup.md
 resource: relative/path.md
-terms:
+x-conceptory-terms:
   - term: gizmo
 generated:
   by: human:tester

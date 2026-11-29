@@ -4,7 +4,7 @@ title: 文章の原則
 description: サンプルの文章の原則を定める。
 tags:
   - sample
-vocabulary:
+x-conceptory-vocabulary:
   - avoid: 版
     prefer:
       - バージョン

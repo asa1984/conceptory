@@ -92,7 +92,7 @@ const DocumentLink = ({
     href={href({ view: "document", id: document.id })}
     aria-current={selected ? "page" : undefined}
     title={document.id}
-    className={`block truncate rounded px-2 py-0.5 hover:bg-canvas-subtle aria-[current=page]:bg-accent-subtle aria-[current=page]:font-semibold ${document.deprecated_by === null ? "" : "text-fg-muted line-through"}`}
+    className={`block truncate rounded px-2 py-0.5 hover:bg-canvas-subtle aria-[current=page]:bg-accent-subtle aria-[current=page]:font-semibold ${document.deprecated ? "text-fg-muted line-through" : ""}`}
   >
     {label}
   </a>

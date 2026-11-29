@@ -5,7 +5,7 @@ description: 日本語の技術文書を書くときに従う文章の原則を�
 tags:
   - writing
   - japanese
-vocabulary:
+x-conceptory-vocabulary:
   - avoid: 版
     prefer:
       - バージョン

@@ -27,7 +27,7 @@ fn resolves_links_backlinks_and_deprecation() {
     let view = view();
     let a = detail(&view, "notes/a.md");
     assert_eq!(a.links, [id("notes/b.md")]);
-    assert_eq!(a.summary.deprecated_by, Some(id("notes/b.md")));
+    assert_eq!(a.summary.superseded_by, Some(id("notes/b.md")));
     // Links from indexes do not count as backlinks
     assert_eq!(detail(&view, "notes/b.md").backlinks, [id("notes/a.md")]);
 
@@ -39,7 +39,7 @@ fn resolves_links_backlinks_and_deprecation() {
         .collect();
     assert_eq!(edges, [
         (id("notes/a.md"), id("notes/b.md"), EdgeKind::Link),
-        (id("notes/a.md"), id("notes/b.md"), EdgeKind::DeprecatedBy),
+        (id("notes/a.md"), id("notes/b.md"), EdgeKind::SupersededBy),
     ]);
 }
 

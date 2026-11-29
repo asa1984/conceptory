@@ -5,7 +5,7 @@ description: conceptory と下流リポジトリのドキュメントを Open Kn
 tags:
   - okf
   - documentation
-terms:
+x-conceptory-terms:
   - term: OKF bundle
   - term: bundle-relative
     avoid:

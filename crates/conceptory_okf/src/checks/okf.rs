@@ -1,4 +1,4 @@
-//! Checks conformance to OKF v0.2 (SPEC.md §8, §9, §11).
+//! Checks conformance to OKF v0.3 (SPEC.md §3.2, §8, §9, §11).
 
 use serde_json::Value;
 
@@ -6,6 +6,9 @@ use crate::{
     bundle::{Bundle, Frontmatter, Kind},
     diagnostic::Diagnostic,
 };
+
+/// The OKF version that conceptory follows
+const OKF_VERSION: &str = "0.3";
 
 pub fn check(bundle: &Bundle, out: &mut Vec<Diagnostic>) {
     for file in &bundle.files {
@@ -31,22 +34,34 @@ pub fn check(bundle: &Bundle, out: &mut Vec<Diagnostic>) {
             },
             Kind::Index if file.rel == "index.md" => match &file.frontmatter {
                 Frontmatter::Parsed(Value::Object(map)) => {
-                    if !map.get("okf_version").is_some_and(Value::is_string) {
-                        out.push(Diagnostic::new(
+                    match map.get("okf_version") {
+                        Some(Value::String(version)) if version == OKF_VERSION => {},
+                        Some(Value::String(version)) => out.push(Diagnostic::new(
+                            &file.display,
+                            1,
+                            "okf-version",
+                            format!(
+                                "`okf_version` が {version} です。conceptory は OKF {OKF_VERSION} \
+                                 に従うので `okf_version: \"{OKF_VERSION}\"` を宣言してください"
+                            ),
+                        )),
+                        _ => out.push(Diagnostic::new(
                             &file.display,
                             1,
                             "okf-version",
                             "`okf_version` は文字列で宣言してください",
-                        ));
+                        )),
                     }
-                    for key in map.keys().filter(|key| *key != "okf_version") {
+                    for key in map.keys().filter(|key| !is_bundle_metadata(key)) {
                         out.push(Diagnostic::new(
                             &file.display,
                             1,
                             "okf-index",
                             format!(
                                 "OKF bundle のルートの index.md の frontmatter に `{key}` \
-                                 は書けない"
+                                 は書けません。書けるのは \
+                                 `okf_version`、`title`、`description`、`license` と `x-` \
+                                 で始まるキーです"
                             ),
                         ));
                     }
@@ -105,6 +120,12 @@ pub fn check(bundle: &Bundle, out: &mut Vec<Diagnostic>) {
             },
         }
     }
+}
+
+/// Whether `key` can be written in the frontmatter of the root index.md: a bundle metadata key of
+/// OKF v0.3 §8.1, or an extension key
+fn is_bundle_metadata(key: &str) -> bool {
+    matches!(key, "okf_version" | "title" | "description" | "license") || key.starts_with("x-")
 }
 
 fn is_iso_date(text: &str) -> bool {

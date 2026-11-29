@@ -26,6 +26,17 @@ const EMBEDDED: &[(&str, &str)] = &[
     ),
 ];
 
+/// Keys that conceptory used before following OKF v0.3, and what replaces them (ADR 0023, Follow
+/// OKF v0.3)
+const RENAMED: &[(&str, &str)] = &[
+    (
+        "deprecated-by",
+        "廃止は `status: deprecated` で表し、置き換える文書を `superseded_by` に書いてください",
+    ),
+    ("terms", "`x-conceptory-terms` に書いてください"),
+    ("vocabulary", "`x-conceptory-vocabulary` に書いてください"),
+];
+
 /// Frontmatter schemas for each type.
 pub struct Schemas {
     validators: BTreeMap<String, Validator>,
@@ -77,14 +88,19 @@ impl Schemas {
             let Frontmatter::Parsed(value) = &file.frontmatter else {
                 continue;
             };
-            if file.field("status").is_some() {
-                out.push(Diagnostic::new(
-                    &file.display,
-                    file.line_containing("status:"),
-                    "no-status",
-                    "`status` は使いません。廃止は `deprecated-by` で表してください",
-                ));
-            }
+            let renamed: Vec<&str> = RENAMED
+                .iter()
+                .filter(|(key, _)| file.field(key).is_some())
+                .map(|(key, replacement)| {
+                    out.push(Diagnostic::new(
+                        &file.display,
+                        file.line_containing(&format!("{key}:")),
+                        "renamed-key",
+                        format!("`{key}` は使いません。{replacement}"),
+                    ));
+                    *key
+                })
+                .collect();
             let Some(doc_type) = file.doc_type() else {
                 continue;
             };
@@ -109,17 +125,17 @@ impl Schemas {
             };
             let has_primary = errors.iter().any(|error| !is_secondary(error));
             for error in &errors {
-                // status was already reported more clearly as no-status
-                if error.instance_path().to_string() == "/status"
+                // Renamed keys were already reported more clearly as renamed-key
+                let path = error.instance_path().to_string();
+                if renamed.iter().any(|key| path == format!("/{key}"))
                     || (has_primary && is_secondary(error))
                 {
                     continue;
                 }
-                let location = error.instance_path().to_string();
-                let location = if location.is_empty() {
+                let location = if path.is_empty() {
                     "frontmatter".to_string()
                 } else {
-                    format!("frontmatter{location}")
+                    format!("frontmatter{path}")
                 };
                 out.push(Diagnostic::new(
                     &file.display,

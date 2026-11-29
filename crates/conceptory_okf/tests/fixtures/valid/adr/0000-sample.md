@@ -4,12 +4,13 @@ title: サンプルの決定
 description: サンプルの決定を記録する。
 tags:
   - sample
-terms:
+x-conceptory-terms:
   - term: gadget
 generated:
   by: human:tester
   at: 2026-10-10T00:00:00+09:00
-deprecated-by: /adr/0001-deprecate-sample.md
+status: deprecated
+superseded_by: /adr/0001-deprecate-sample.md
 ---
 
 # サンプルの決定
