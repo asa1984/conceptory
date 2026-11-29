@@ -1,5 +1,7 @@
 # Pushes the packages the overlay adds to the binary cache on Cloudflare R2 and deletes old ones
-# (ADR 0021 "Serve the packages conceptory's CI builds from a binary cache on Cloudflare R2").
+# (ADR 0021 "Serve the packages conceptory's CI builds from a binary cache on Cloudflare R2"), along
+# with the inputs of conceptory's own checks (ADR 0025 "Take the inputs of conceptory's checks from
+# the binary cache instead of Magic Nix Cache").
 name: binary-cache
 
 on:
@@ -40,6 +42,8 @@ jobs:
       # The script needs bash 4 or later, which macOS does not ship.
       - run: nix shell .#awscli2 .#bash --command scripts/binary-cache/push.sh
         env:
+          # pre-merge-check runs the checks on ubuntu-latest only.
+          CHECK_INPUTS: ${{ matrix.runner == 'ubuntu-latest' }}
           R2_ENDPOINT: ${{ vars.R2_ENDPOINT }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -90,3 +94,10 @@ jobs:
           # check needs every path to come from a cache.
           extra-conf: always-allow-substitutes = true
       - run: nix build --no-link --max-jobs 0 .#conceptory .#ast-grep-rules .#link-ast-grep-rules
+      # The largest of the inputs that pre-merge-check takes from the cache: the CI packages,
+      # including the Rust toolchain, and the dependencies that crane builds and vendors.
+      - if: matrix.runner == 'ubuntu-latest'
+        run: >-
+          nix build --no-link --max-jobs 0 .#ci
+          .#checks.x86_64-linux.clippy.cargoArtifacts
+          .#checks.x86_64-linux.clippy.cargoVendorDir

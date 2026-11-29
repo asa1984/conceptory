@@ -2,9 +2,6 @@ name: setup-nix
 description: Installs Nix with conceptory's binary cache as a substituter.
 
 inputs:
-  magic-nix-cache:
-    description: Whether to keep the paths the job builds in the GitHub Actions cache for later runs.
-    default: "false"
   extra-conf:
     description: Lines to append to nix.conf.
     default: ""
@@ -25,8 +22,3 @@ runs:
           extra-substituters = https://cache.asa1984.dev
           extra-trusted-public-keys = cache.asa1984.dev-2:ZDLpWsB88DIjBav8I3NSSRuBACUgljt7dP2KVkv7IDg=
           ${{ inputs.extra-conf }}
-    - if: inputs.magic-nix-cache == 'true'
-      uses: DeterminateSystems/magic-nix-cache-action@84c0677f58dcedf3b91f8223ce36a9ea5b3c84b7 # v15
-      with:
-        use-flakehub: false
-        diagnostic-endpoint: ""

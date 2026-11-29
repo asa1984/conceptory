@@ -142,11 +142,14 @@
                   ast-grep test
                   touch $out
                 '';
+            # Nothing builds on the target directories of clippy and the tests, so their outputs leave
+            # them out. Otherwise each revision would add hundreds of MB to the binary cache.
             clippy = build.craneLib.cargoClippy (
               build.commonArgs
               // {
                 inherit (build) cargoArtifacts;
                 cargoClippyExtraArgs = "--all-targets -- --deny warnings";
+                doInstallCargoArtifacts = false;
               }
             );
             test = build.craneLib.cargoTest (
@@ -154,6 +157,7 @@
               // {
                 inherit (build) cargoArtifacts;
                 cargoTestExtraArgs = "--workspace";
+                doInstallCargoArtifacts = false;
               }
             );
 
