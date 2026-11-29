@@ -6,7 +6,7 @@ tags:
   - adr
   - distribution
   - okf
-terms:
+x-conceptory-terms:
   - term: 規約
     avoid:
       - 規範

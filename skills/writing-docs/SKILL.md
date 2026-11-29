@@ -26,13 +26,13 @@ description: 日本語のドキュメントを OKF の文書として書く。do
 | 種類       | 置き場所    | 書き方                                                                                       |
 | ---------- | ----------- | -------------------------------------------------------------------------------------------- |
 | ADR        | `docs/adr/` | [assets/decision.md](assets/decision.md) を `NNNN-title-with-dashes.md` という名前で複製する |
-| StyleGuide | `guides/`   | frontmatter の `vocabulary` に避ける語を書ける                                               |
+| StyleGuide | `guides/`   | frontmatter の `x-conceptory-vocabulary` に避ける語を書ける                                  |
 
 ADR の番号は 0000 から振り、ファイル名の title は英小文字とハイフンで書く。テンプレートのうち任意とされている節は、不要なら削除してよい。
 
-frontmatter の `generated.by` には書き手を書く。コーディングエージェントが書いた場合は、`claude-code/claude-opus-5-5` のようにエージェントとモデルの名前を書く。`generated.at` には書いた日時をタイムゾーン付きで書く。`status` は書かず、文書を廃止するときは `deprecated-by` に廃止を決めた ADR のパスを書く。
+frontmatter の `generated.by` には書き手を書く。コーディングエージェントが書いた場合は、`claude-code/claude-opus-5-5` のようにエージェントとモデルの名前を書く。`generated.at` には書いた日時をタイムゾーン付きで書く。文書を廃止するときは `status: deprecated` を書き、置き換える文書のパスを `superseded_by` に書く。有効な文書には `status` を書かない。
 
-frontmatter のパスは bundle-relative（`/adr/0001-example.md`）で書き、本文のリンクは相対パスで書く。新しい用語を導入した文書は frontmatter の `terms` に用語を書き、本文の初出の箇所で用語を太字にする。
+frontmatter のパスは bundle-relative（`/adr/0001-example.md`）で書き、本文のリンクは相対パスで書く。新しい用語を導入した文書は frontmatter の `x-conceptory-terms` に用語を書き、本文の初出の箇所で用語を太字にする。
 
 文書を追加したり `title` や `description` を変更したりしたら、`conceptory okf index docs` で各ディレクトリの `index.md` を生成し直す。
 
@@ -79,9 +79,9 @@ error はすべて直す。warning は辞書と一致した語の指摘なので
 
 | 問題の種類             | 移す先                                     |
 | ---------------------- | ------------------------------------------ |
-| 文脈に関係なく避ける語 | スタイルガイドの `vocabulary`              |
-| 用語の表記ゆれ         | 用語を定義した文書の `terms`               |
+| 文脈に関係なく避ける語 | スタイルガイドの `x-conceptory-vocabulary` |
+| 用語の表記ゆれ         | 用語を定義した文書の `x-conceptory-terms`  |
 | 文書の書式や構造       | textlint の設定か conceptory CLI のルール  |
 | 文脈に依存する問題     | スタイルガイドの本文（見直しの観点になる） |
 
-`vocabulary` と `terms` の変更は文書の変更なので、PR で通常どおりレビューする。検査の仕組みそのものを変える場合は ADR を書く。
+`x-conceptory-vocabulary` と `x-conceptory-terms` の変更は文書の変更なので、PR で通常どおりレビューする。検査の仕組みそのものを変える場合は ADR を書く。

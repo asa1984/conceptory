@@ -1,4 +1,4 @@
-//! Checks `vocabulary` in frontmatter and generates the ai-words-ja dictionary.
+//! Checks `x-conceptory-vocabulary` in frontmatter and generates the ai-words-ja dictionary.
 //!
 //! See ADR 0004 (Define writing norms as style guides referenced from skills) and ADR 0005 (Check
 //! Japanese prose in two stages: static checks and LLM review).
@@ -8,7 +8,7 @@ use std::collections::BTreeMap;
 use serde_json::{Map, Value, json};
 
 use crate::{
-    bundle::{Bundle, MarkdownFile},
+    bundle::{Bundle, MarkdownFile, VOCABULARY_KEY},
     checks::terms,
     diagnostic::Diagnostic,
 };
@@ -56,7 +56,7 @@ pub fn collect(bundles: &[Bundle]) -> Vec<Word<'_>> {
         .flat_map(Bundle::concepts)
         .filter(|f| !f.is_deprecated())
     {
-        let Some(Value::Array(entries)) = file.field("vocabulary") else {
+        let Some(Value::Array(entries)) = file.field(VOCABULARY_KEY) else {
             continue;
         };
         for entry in entries {

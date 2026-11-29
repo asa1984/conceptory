@@ -6,7 +6,7 @@ tags:
   - invalid
 decision-makers:
   - human:tester
-terms:
+x-conceptory-terms:
   - term: thing
 generated:
   by: human:tester

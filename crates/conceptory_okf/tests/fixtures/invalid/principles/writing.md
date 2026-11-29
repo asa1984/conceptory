@@ -4,7 +4,7 @@ title: 違反を集めた原則
 description: 語彙の重複と衝突を集めた原則。
 tags:
   - invalid
-vocabulary:
+x-conceptory-vocabulary:
   - avoid: thing
     prefer:
       - item

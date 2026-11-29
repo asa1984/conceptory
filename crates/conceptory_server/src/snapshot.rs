@@ -159,7 +159,7 @@ mod tests {
         fs::create_dir_all(&root).expect("can create the directory");
         fs::write(
             root.join("index.md"),
-            "---\nokf_version: \"0.2\"\n---\n\n# Root\n",
+            "---\nokf_version: \"0.3\"\n---\n\n# Root\n",
         )
         .expect("can write the file");
         fs::write(root.join("a.md"), "---\ntype: Note\n---\n\n# A\n").expect("can write the file");

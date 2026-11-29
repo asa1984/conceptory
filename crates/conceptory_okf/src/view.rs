@@ -32,8 +32,10 @@ pub struct DocumentSummary {
     pub kind: &'static str,
     pub description: Option<String>,
     pub tags: Vec<String>,
-    /// Identifier of the document that deprecated this one
-    pub deprecated_by: Option<String>,
+    /// Whether `status` is `deprecated`
+    pub deprecated: bool,
+    /// Identifier of the document that replaces this one
+    pub superseded_by: Option<String>,
     /// Hash for detecting whether the displayed content changed
     pub hash: String,
 }
@@ -58,7 +60,7 @@ pub struct DocumentDetail {
 #[serde(rename_all = "kebab-case")]
 pub enum EdgeKind {
     Link,
-    DeprecatedBy,
+    SupersededBy,
 }
 
 /// A relationship between documents.
@@ -147,7 +149,7 @@ pub fn build(loaded: &Loaded, diagnostics: Vec<Diagnostic>) -> View {
     View { overview, details }
 }
 
-/// Turns links between concept documents and deprecation relationships into edges.
+/// Turns links between concept documents and replacements of deprecated documents into edges.
 fn edges(details: &BTreeMap<String, DocumentDetail>) -> Vec<Edge> {
     let is_concept = |id: &str| {
         details
@@ -166,11 +168,11 @@ fn edges(details: &BTreeMap<String, DocumentDetail>) -> Vec<Edge> {
                 kind: EdgeKind::Link,
             });
         }
-        if let Some(target) = &detail.summary.deprecated_by {
+        if let Some(target) = &detail.summary.superseded_by {
             edges.push(Edge {
                 source: id.clone(),
                 target: target.clone(),
-                kind: EdgeKind::DeprecatedBy,
+                kind: EdgeKind::SupersededBy,
             });
         }
     }
@@ -240,8 +242,11 @@ impl Draft {
             .iter()
             .filter_map(|link| resolver.document(&link.dest))
             .collect();
-        let deprecated_by = file
-            .str_field("deprecated-by")
+        let deprecated = file.is_deprecated();
+        // `superseded_by` means something only on a deprecated document (OKF v0.3 §5.4)
+        let superseded_by = file
+            .str_field("superseded_by")
+            .filter(|_| deprecated)
             .and_then(|path| resolver.document(path));
         let kind = match file.kind {
             Kind::Concept => "concept",
@@ -263,7 +268,8 @@ impl Draft {
                         .map(ToString::to_string)
                         .collect()
                 }),
-            deprecated_by,
+            deprecated,
+            superseded_by,
             hash: String::new(),
         };
         let frontmatter = match &file.frontmatter {
@@ -292,7 +298,8 @@ impl Draft {
         detail.summary.title.hash(&mut hasher);
         detail.summary.description.hash(&mut hasher);
         detail.summary.tags.hash(&mut hasher);
-        detail.summary.deprecated_by.hash(&mut hasher);
+        detail.summary.deprecated.hash(&mut hasher);
+        detail.summary.superseded_by.hash(&mut hasher);
         detail.frontmatter.to_string().hash(&mut hasher);
         detail.html.hash(&mut hasher);
         detail.links.hash(&mut hasher);

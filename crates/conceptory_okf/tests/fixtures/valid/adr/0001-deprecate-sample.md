@@ -4,7 +4,7 @@ title: サンプルの決定を廃止する
 description: サンプルの決定を廃止する。
 tags:
   - sample
-terms:
+x-conceptory-terms:
   - term: widget
     avoid:
       - ウィジェット

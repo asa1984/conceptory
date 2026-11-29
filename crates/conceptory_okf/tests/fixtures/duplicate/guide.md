@@ -4,7 +4,7 @@ title: 用語を定義し直すガイド
 description: valid の OKF bundle と同じ用語を定義する。
 tags:
   - sample
-terms:
+x-conceptory-terms:
   - term: widget
 generated:
   by: human:tester

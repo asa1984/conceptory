@@ -38,8 +38,17 @@
         }
       }
     },
-    "deprecated-by": { "type": "string", "minLength": 1 },
-    "terms": {
+    "status": {
+      "description": "廃止された文書だけに書く。有効な文書は省略する",
+      "const": "deprecated"
+    },
+    "superseded_by": {
+      "description": "廃止された文書を置き換える文書の bundle-relative のパス",
+      "type": "string",
+      "minLength": 1
+    },
+    "x-conceptory-terms": {
+      "description": "この文書が導入した用語。conceptory okf terms が prh の辞書を生成する",
       "type": "array",
       "items": {
         "type": "object",
@@ -55,9 +64,20 @@
         "additionalProperties": false
       }
     },
-    "status": {
-      "description": "status は使わず、deprecated-by で廃止を表す。conceptory CLI は no-status として報告する",
+    "deprecated-by": {
+      "description": "廃止は status と superseded_by で表す。conceptory CLI は renamed-key として報告する",
+      "not": {}
+    },
+    "terms": {
+      "description": "x-conceptory-terms に改名した。conceptory CLI は renamed-key として報告する",
+      "not": {}
+    },
+    "vocabulary": {
+      "description": "x-conceptory-vocabulary に改名した。conceptory CLI は renamed-key として報告する",
       "not": {}
     }
+  },
+  "dependentSchemas": {
+    "superseded_by": { "required": ["status"] }
   }
 }

@@ -16,7 +16,7 @@ pub fn check(bundle: &Bundle, out: &mut Vec<Diagnostic>) {
         check_body_links(bundle, file, out);
         if file.kind == Kind::Concept {
             check_frontmatter_paths(bundle, file, out);
-            check_deprecated_by(bundle, file, out);
+            check_superseded_by(bundle, file, out);
         }
     }
 }
@@ -69,7 +69,7 @@ fn check_body_links(bundle: &Bundle, file: &MarkdownFile, out: &mut Vec<Diagnost
 
 fn check_frontmatter_paths(bundle: &Bundle, file: &MarkdownFile, out: &mut Vec<Diagnostic>) {
     let mut paths: Vec<(&str, &str)> = Vec::new();
-    for key in ["resource", "deprecated-by"] {
+    for key in ["resource", "superseded_by"] {
         if let Some(value) = file.str_field(key) {
             paths.push((key, value));
         }
@@ -110,31 +110,34 @@ fn check_frontmatter_paths(bundle: &Bundle, file: &MarkdownFile, out: &mut Vec<D
     }
 }
 
-fn check_deprecated_by(bundle: &Bundle, file: &MarkdownFile, out: &mut Vec<Diagnostic>) {
-    let Some(value) = file.str_field("deprecated-by") else {
+/// Checks that `superseded_by` points to another document, and that an ADR is replaced by an ADR
+/// (ADR 0000, Record decisions as ADRs in the MADR 4.0 format).
+fn check_superseded_by(bundle: &Bundle, file: &MarkdownFile, out: &mut Vec<Diagnostic>) {
+    let Some(value) = file.str_field("superseded_by") else {
         return;
     };
     let Some(rel) = value.strip_prefix('/') else {
         return;
     };
-    let line = file.line_containing("deprecated-by");
+    let line = file.line_containing("superseded_by");
     if rel == file.rel {
         out.push(Diagnostic::new(
             &file.display,
             line,
-            "deprecated-by",
-            "`deprecated-by` が文書自身を指しています",
+            "superseded-by",
+            "`superseded_by` が文書自身を指しています",
         ));
         return;
     }
-    if let Some(target) = bundle.file(rel)
+    if file.doc_type() == Some("ADR")
+        && let Some(target) = bundle.file(rel)
         && target.doc_type() != Some("ADR")
     {
         out.push(Diagnostic::new(
             &file.display,
             line,
-            "deprecated-by",
-            format!("`deprecated-by` の指す `{value}` が ADR ではありません"),
+            "superseded-by",
+            format!("ADR の `superseded_by` の指す `{value}` が ADR ではありません"),
         ));
     }
 }

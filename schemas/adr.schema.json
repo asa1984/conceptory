@@ -9,5 +9,8 @@
   "properties": {
     "type": { "const": "ADR" }
   },
+  "dependentRequired": {
+    "status": ["superseded_by"]
+  },
   "unevaluatedProperties": false
 }

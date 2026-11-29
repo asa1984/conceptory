@@ -12,7 +12,8 @@ export type DocumentSummary = {
   kind: Kind;
   description: string | null;
   tags: string[];
-  deprecated_by: string | null;
+  deprecated: boolean;
+  superseded_by: string | null;
   hash: string;
 };
 
@@ -27,7 +28,7 @@ export type DocumentDetail = DocumentSummary & {
 export type Edge = {
   source: string;
   target: string;
-  kind: "link" | "deprecated-by";
+  kind: "link" | "superseded-by";
 };
 
 export type Term = {

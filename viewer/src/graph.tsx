@@ -69,7 +69,7 @@ const graphOf = ({
         id: document.id,
         label: document.title,
         type: document.type ?? "",
-        deprecated: document.deprecated_by !== null,
+        deprecated: document.deprecated,
       })),
     edges: edges
       .filter((edge) => shown.has(edge.source) && shown.has(edge.target))
@@ -184,7 +184,7 @@ const edgeStyle = (color: (name: string) => string): StylesheetJson => [
     },
   },
   {
-    selector: 'edge[kind = "deprecated-by"]',
+    selector: 'edge[kind = "superseded-by"]',
     style: {
       "line-style": "dashed",
       "line-color": color("danger"),

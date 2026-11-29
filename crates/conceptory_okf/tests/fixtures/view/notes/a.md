@@ -1,7 +1,8 @@
 ---
 type: Note
 title: A
-deprecated-by: /notes/b.md
+status: deprecated
+superseded_by: /notes/b.md
 ---
 
 # A

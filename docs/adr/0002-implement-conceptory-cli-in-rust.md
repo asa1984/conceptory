@@ -6,7 +6,7 @@ tags:
   - okf
   - tooling
   - rust
-terms:
+x-conceptory-terms:
   - term: conceptory CLI
 generated:
   by: claude-code/claude-opus-5-5

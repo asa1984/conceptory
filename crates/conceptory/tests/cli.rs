@@ -9,7 +9,7 @@ use std::{
 
 const INDEX: &[&str] = &[
     "---",
-    "okf_version: \"0.2\"",
+    "okf_version: \"0.3\"",
     "---",
     "",
     "# Sample",
@@ -24,7 +24,7 @@ const GUIDE: &[&str] = &[
     "description: サンプルの文章の原則を定める。",
     "tags:",
     "  - sample",
-    "vocabulary:",
+    "x-conceptory-vocabulary:",
     "  - avoid: 足す",
     "    prefer:",
     "      - 追加する",

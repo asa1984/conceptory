@@ -7,7 +7,8 @@ tags:
 generated:
   by: human:tester
   at: 2026-10-10T00:00:00+09:00
-deprecated-by: /unknown.md
+status: deprecated
+superseded_by: /unknown.md
 ---
 
 # 番号の重複と ADR でない廃止先
