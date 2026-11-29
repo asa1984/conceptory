@@ -1,0 +1,1 @@
+../../../../guides/types/document-type.md

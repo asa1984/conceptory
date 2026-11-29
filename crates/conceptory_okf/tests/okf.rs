@@ -6,7 +6,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use conceptory_okf::{Diagnostic, Loaded, Schemas};
+use conceptory_okf::{Diagnostic, Loaded};
 
 fn fixture(name: &str) -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -20,10 +20,7 @@ fn load(names: &[&str]) -> Loaded {
 }
 
 fn check(names: &[&str]) -> Vec<Diagnostic> {
-    conceptory_okf::check(
-        &load(names),
-        &Schemas::load(&[]).expect("can load the built-in schemas"),
-    )
+    conceptory_okf::check(&load(names))
 }
 
 fn render(diagnostics: &[Diagnostic]) -> String {
@@ -49,6 +46,8 @@ fn invalid_bundle_reports_every_rule() {
         "okf-version",
         "okf-log",
         "unknown-type",
+        "type-schema",
+        "type-duplicate",
         "schema",
         "renamed-key",
         "adr-filename",
@@ -134,7 +133,7 @@ fn vocabulary_dictionary_matches_ai_words_ja_format() {
 #[test]
 fn index_generation_reproduces_valid_indexes() {
     let indexes = conceptory_okf::indexes(&load(&["valid"]).bundles);
-    assert_eq!(indexes.len(), 3);
+    assert_eq!(indexes.len(), 5);
     for (path, content) in indexes {
         assert_eq!(
             fs::read_to_string(&path).expect("can read the existing index.md"),

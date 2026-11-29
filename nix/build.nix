@@ -14,8 +14,7 @@ let
   # Use the same toolchain for the devShell and the package builds.
   rustToolchain = pkgs.rust-bin.fromRustupToolchainFile (root + "/rust-toolchain.toml");
   craneLib = (crane.mkLib pkgs).overrideToolchain (_: rustToolchain);
-  # conceptory_okf embeds the schemas with include_str! and the style guides in guides/ with
-  # rust-embed. The clippy check reads clippy.toml.
+  # conceptory_okf embeds guides/ with rust-embed. The clippy check reads clippy.toml.
   commonArgs = {
     src = lib.fileset.toSource {
       inherit root;
@@ -25,7 +24,6 @@ let
         (root + "/clippy.toml")
         (root + "/crates")
         (root + "/guides")
-        (root + "/schemas")
       ];
     };
     pname = "conceptory";

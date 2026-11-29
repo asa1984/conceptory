@@ -16,7 +16,6 @@ use std::{
     sync::Arc,
 };
 
-use conceptory_okf::Schemas;
 use tokio::net::TcpListener;
 
 use crate::snapshot::State;
@@ -25,8 +24,6 @@ use crate::snapshot::State;
 pub struct Config {
     /// OKF bundle roots
     pub roots: Vec<PathBuf>,
-    /// Schema directories loaded on top of the built-in schemas
-    pub schemas: Vec<PathBuf>,
     /// Port to listen on. 0 picks a free port
     pub port: u16,
     /// Whether to open the default browser after starting
@@ -39,7 +36,7 @@ pub struct Config {
 /// A failure to start or run the server.
 #[derive(Debug)]
 pub enum Error {
-    /// An OKF bundle or schema could not be loaded.
+    /// An OKF bundle could not be loaded.
     Okf(conceptory_okf::Error),
     /// File watching could not be started.
     Watch(notify_debouncer_full::notify::Error),
@@ -88,8 +85,7 @@ pub fn serve(config: Config) -> Result<(), Error> {
 ///
 /// Same as [`serve`].
 async fn run(config: Config) -> Result<(), Error> {
-    let schemas = Schemas::load(&config.schemas)?;
-    let state = Arc::new(State::new(config.roots.clone(), schemas)?);
+    let state = Arc::new(State::new(config.roots.clone())?);
     let listener = TcpListener::bind(SocketAddr::from((Ipv4Addr::LOCALHOST, config.port))).await?;
     let address = listener.local_addr()?;
     let url = format!("http://{address}/");

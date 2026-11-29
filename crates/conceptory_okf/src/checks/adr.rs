@@ -1,4 +1,4 @@
-//! Checks that the body of an ADR follows the structure of the template (templates/decision.md).
+//! Checks that the body of an ADR follows the structure of the template in guides/types/adr.md.
 
 use std::{collections::BTreeMap, iter};
 

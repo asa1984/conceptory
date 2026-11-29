@@ -1,1 +1,0 @@
-../../../templates/decision.md
