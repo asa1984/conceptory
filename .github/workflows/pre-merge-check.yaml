@@ -23,9 +23,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # The checks take their inputs, such as the dependencies that crane builds, from the binary
+      # cache, to which the workflow binary-cache pushes them from main.
       - uses: ./.github/actions/setup-nix
-        with:
-          magic-nix-cache: true
       - run: nix flake check --print-build-logs
 
   vite-plus:
@@ -38,8 +38,6 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-nix
-        with:
-          magic-nix-cache: true
       - uses: ./.github/actions/setup-workspace
       - run: vp run check
 
