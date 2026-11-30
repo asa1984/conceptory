@@ -6,7 +6,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use conceptory_okf::{Diagnostic, Loaded, Schemas};
+use conceptory_okf::{Diagnostic, Loaded};
 
 fn fixture(name: &str) -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -20,10 +20,7 @@ fn load(names: &[&str]) -> Loaded {
 }
 
 fn check(names: &[&str]) -> Vec<Diagnostic> {
-    conceptory_okf::check(
-        &load(names),
-        &Schemas::load(&[]).expect("can load the built-in schemas"),
-    )
+    conceptory_okf::check(&load(names))
 }
 
 fn render(diagnostics: &[Diagnostic]) -> String {
@@ -49,6 +46,8 @@ fn invalid_bundle_reports_every_rule() {
         "okf-version",
         "okf-log",
         "unknown-type",
+        "type-schema",
+        "type-duplicate",
         "schema",
         "renamed-key",
         "adr-filename",
@@ -78,6 +77,69 @@ fn invalid_bundle_reports_every_rule() {
             render(&diagnostics)
         );
     }
+}
+
+/// The line of the diagnostic of `rule` on `file`, if any
+fn line_of(diagnostics: &[Diagnostic], rule: &str, file: &str) -> Option<usize> {
+    diagnostics
+        .iter()
+        .find(|d| d.rule == rule && d.path.ends_with(file))
+        .map(|d| d.line)
+}
+
+/// Whether a diagnostic of `rule` on `file` mentions `text`
+fn mentions(diagnostics: &[Diagnostic], rule: &str, file: &str, text: &str) -> bool {
+    diagnostics
+        .iter()
+        .any(|d| d.rule == rule && d.path.ends_with(file) && d.message.contains(text))
+}
+
+#[test]
+fn type_definitions_are_reported_at_their_keys() {
+    let diagnostics = check(&["invalid"]);
+    let rendered = render(&diagnostics);
+    // The second definition of the type is reported, at its x-conceptory-defines
+    assert_eq!(
+        line_of(&diagnostics, "type-duplicate", "types/second.md"),
+        Some(10),
+        "{rendered}"
+    );
+    assert_eq!(
+        line_of(&diagnostics, "type-duplicate", "types/first.md"),
+        None,
+        "{rendered}"
+    );
+    assert_eq!(
+        line_of(&diagnostics, "type-schema", "types/broken.md"),
+        Some(11),
+        "{rendered}"
+    );
+}
+
+#[test]
+fn unknown_conceptory_keys_are_rejected() {
+    let diagnostics = check(&["invalid"]);
+    assert!(
+        mentions(
+            &diagnostics,
+            "schema",
+            "types/first.md",
+            "x-conceptory-owner"
+        ),
+        "{}",
+        render(&diagnostics)
+    );
+}
+
+#[test]
+fn local_definitions_take_precedence_over_built_in_ones() {
+    // The local definition of ADR in another checked OKF bundle requires `reviewed`
+    let diagnostics = check(&["valid", "override"]);
+    assert!(
+        mentions(&diagnostics, "schema", "adr/0000-sample.md", "reviewed"),
+        "{}",
+        render(&diagnostics)
+    );
 }
 
 #[test]
@@ -134,7 +196,7 @@ fn vocabulary_dictionary_matches_ai_words_ja_format() {
 #[test]
 fn index_generation_reproduces_valid_indexes() {
     let indexes = conceptory_okf::indexes(&load(&["valid"]).bundles);
-    assert_eq!(indexes.len(), 3);
+    assert_eq!(indexes.len(), 5);
     for (path, content) in indexes {
         assert_eq!(
             fs::read_to_string(&path).expect("can read the existing index.md"),

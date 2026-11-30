@@ -1,0 +1,1 @@
+../../../../guides/types/adr.md

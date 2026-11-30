@@ -197,7 +197,6 @@ async fn static_file(uri: Uri) -> Response {
 )]
 mod tests {
     use axum::{body::Body, http::Request as HttpRequest};
-    use conceptory_okf::Schemas;
     use http_body_util::BodyExt as _;
     use tower::ServiceExt as _;
 
@@ -210,8 +209,7 @@ mod tests {
     }
 
     fn app() -> Router {
-        let schemas = Schemas::load(&[]).expect("can load the built-in schemas");
-        let state = State::new(vec![root()], schemas).expect("can load the fixture");
+        let state = State::new(vec![root()]).expect("can load the fixture");
         router(Arc::new(state), PORT, vec![
             "http://localhost:5173".to_owned(),
         ])

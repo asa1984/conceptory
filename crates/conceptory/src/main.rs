@@ -8,7 +8,7 @@ use std::{
 };
 
 use clap::{Parser, Subcommand};
-use conceptory_okf::{Diagnostic, Schemas};
+use conceptory_okf::Diagnostic;
 
 /// Version shown by `--version`.
 ///
@@ -69,12 +69,6 @@ enum OkfCommand {
                     をまたいで検査する"
         )]
         roots: Vec<PathBuf>,
-        #[arg(
-            long = "schemas",
-            value_name = "DIR",
-            help = "組み込みのスキーマに重ねて読み込む `*.schema.json` のディレクトリ"
-        )]
-        schemas: Vec<PathBuf>,
     },
     #[command(about = "各ディレクトリの index.md を生成して書き込む")]
     Index {
@@ -107,12 +101,6 @@ enum OkfCommand {
     View {
         #[arg(required = true, help = "OKF bundle のルート")]
         roots: Vec<PathBuf>,
-        #[arg(
-            long = "schemas",
-            value_name = "DIR",
-            help = "組み込みのスキーマに重ねて読み込む `*.schema.json` のディレクトリ"
-        )]
-        schemas: Vec<PathBuf>,
         #[arg(
             long,
             default_value_t = 7878,
@@ -202,10 +190,9 @@ fn run_files(command: FilesCommand) -> Result<ExitCode, Error> {
 /// or the viewer cannot be served.
 fn run_okf(command: OkfCommand) -> Result<ExitCode, Error> {
     match command {
-        OkfCommand::Check { roots, schemas } => {
-            let schemas = Schemas::load(&schemas)?;
+        OkfCommand::Check { roots } => {
             let loaded = conceptory_okf::load(&roots)?;
-            report(&conceptory_okf::check(&loaded, &schemas))
+            report(&conceptory_okf::check(&loaded))
         },
         OkfCommand::Index { roots } => {
             let loaded = conceptory_okf::load(&roots)?;
@@ -224,21 +211,19 @@ fn run_okf(command: OkfCommand) -> Result<ExitCode, Error> {
         },
         OkfCommand::Vocabulary { roots, out } => {
             let loaded = conceptory_okf::load(&roots)?;
-            let mut bundles = vec![conceptory_okf::style_guides()];
+            let mut bundles = vec![conceptory_okf::guides()];
             bundles.extend(loaded.bundles);
             write_file(&out, &conceptory_okf::vocabulary_dictionary(&bundles))?;
             Ok(ExitCode::SUCCESS)
         },
         OkfCommand::View {
             roots,
-            schemas,
             port,
             no_open,
             allowed_origins,
         } => {
             conceptory_server::serve(conceptory_server::Config {
                 roots,
-                schemas,
                 port,
                 open: !no_open,
                 allowed_origins,

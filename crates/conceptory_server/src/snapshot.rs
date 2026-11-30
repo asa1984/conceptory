@@ -8,7 +8,7 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 
-use conceptory_okf::{Schemas, View};
+use conceptory_okf::View;
 use serde::Serialize;
 use tokio::sync::broadcast;
 
@@ -39,7 +39,6 @@ pub struct State {
     /// Identifier that changes on every start. The viewer refetches everything when it changes
     pub server_id: String,
     roots: Vec<PathBuf>,
-    schemas: Schemas,
     snapshot: RwLock<Arc<Snapshot>>,
     events: broadcast::Sender<Event>,
 }
@@ -50,8 +49,8 @@ impl State {
     /// # Errors
     ///
     /// Returns an error if the OKF bundles cannot be loaded.
-    pub fn new(roots: Vec<PathBuf>, schemas: Schemas) -> Result<Self, conceptory_okf::Error> {
-        let view = build(&roots, &schemas)?;
+    pub fn new(roots: Vec<PathBuf>) -> Result<Self, conceptory_okf::Error> {
+        let view = build(&roots)?;
         let started = SystemTime::now()
             .duration_since(UNIX_EPOCH)
             .map_or(0, |duration| duration.as_nanos());
@@ -59,7 +58,6 @@ impl State {
         Ok(Self {
             server_id: format!("{:x}-{started:x}", process::id()),
             roots,
-            schemas,
             snapshot: RwLock::new(Arc::new(Snapshot { revision: 0, view })),
             events,
         })
@@ -79,7 +77,7 @@ impl State {
 
     /// Reloads the OKF bundles and sends a notification if any document changed.
     pub fn reload(&self) {
-        let view = match build(&self.roots, &self.schemas) {
+        let view = match build(&self.roots) {
             Ok(view) => view,
             Err(error) => {
                 let message = error.to_string();
@@ -136,9 +134,9 @@ impl State {
 /// # Errors
 ///
 /// Returns an error if the OKF bundles cannot be loaded.
-fn build(roots: &[PathBuf], schemas: &Schemas) -> Result<View, conceptory_okf::Error> {
+fn build(roots: &[PathBuf]) -> Result<View, conceptory_okf::Error> {
     let loaded = conceptory_okf::load(roots)?;
-    let diagnostics = conceptory_okf::check(&loaded, schemas);
+    let diagnostics = conceptory_okf::check(&loaded);
     Ok(conceptory_okf::view(&loaded, diagnostics))
 }
 
@@ -167,8 +165,7 @@ mod tests {
     }
 
     fn state(root: &Path) -> State {
-        let schemas = Schemas::load(&[]).expect("can load the built-in schemas");
-        State::new(vec![root.to_path_buf()], schemas).expect("can load the bundle")
+        State::new(vec![root.to_path_buf()]).expect("can load the bundle")
     }
 
     #[test]

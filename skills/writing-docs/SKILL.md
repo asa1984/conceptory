@@ -21,14 +21,15 @@ description: 日本語のドキュメントを OKF の文書として書く。do
 
 ## 文書を書く
 
-ドキュメントは `docs/` を OKF bundle とする OKF の文書として書く。文書の種類ごとの規約は次のとおりである。
+ドキュメントは `docs/` を OKF bundle とする OKF の文書として書く。文書の種類（`type`）ごとのテンプレートと書き方は、その type を定義した文書（`type: DocumentType`）に書かれている。文書を書き始める前に、書く文書の type を定義した文書を読み、その `## テンプレート` の節のコードブロックを複製して書き始める。
 
-| 種類       | 置き場所    | 書き方                                                                                       |
-| ---------- | ----------- | -------------------------------------------------------------------------------------------- |
-| ADR        | `docs/adr/` | [assets/decision.md](assets/decision.md) を `NNNN-title-with-dashes.md` という名前で複製する |
-| StyleGuide | `guides/`   | frontmatter の `x-conceptory-vocabulary` に避ける語を書ける                                  |
+| type         | type を定義した文書                                                    |
+| ------------ | ---------------------------------------------------------------------- |
+| ADR          | [references/types/adr.md](references/types/adr.md)                     |
+| StyleGuide   | [references/types/style-guide.md](references/types/style-guide.md)     |
+| DocumentType | [references/types/document-type.md](references/types/document-type.md) |
 
-ADR の番号は 0000 から振り、ファイル名の title は英小文字とハイフンで書く。テンプレートのうち任意とされている節は、不要なら削除してよい。
+リポジトリに固有の type は、`docs/types/` などに置いた `type: DocumentType` の文書が定義する。新しい種類の文書が必要になったら、DocumentType のテンプレートからその type を定義する文書を先に書く。
 
 frontmatter の `generated.by` には書き手を書く。コーディングエージェントが書いた場合は、`claude-code/claude-opus-5-5` のようにエージェントとモデルの名前を書く。`generated.at` には書いた日時をタイムゾーン付きで書く。文書を廃止するときは `status: deprecated` を書き、置き換える文書のパスを `superseded_by` に書く。有効な文書には `status` を書かない。
 
