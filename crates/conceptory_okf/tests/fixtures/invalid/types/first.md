@@ -9,6 +9,7 @@ generated:
   at: 2026-11-29T00:00:00+09:00
 x-conceptory-defines: Twice
 x-conceptory-schema: {}
+x-conceptory-owner: tester
 ---
 
 # Twice

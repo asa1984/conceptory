@@ -79,6 +79,69 @@ fn invalid_bundle_reports_every_rule() {
     }
 }
 
+/// The line of the diagnostic of `rule` on `file`, if any
+fn line_of(diagnostics: &[Diagnostic], rule: &str, file: &str) -> Option<usize> {
+    diagnostics
+        .iter()
+        .find(|d| d.rule == rule && d.path.ends_with(file))
+        .map(|d| d.line)
+}
+
+/// Whether a diagnostic of `rule` on `file` mentions `text`
+fn mentions(diagnostics: &[Diagnostic], rule: &str, file: &str, text: &str) -> bool {
+    diagnostics
+        .iter()
+        .any(|d| d.rule == rule && d.path.ends_with(file) && d.message.contains(text))
+}
+
+#[test]
+fn type_definitions_are_reported_at_their_keys() {
+    let diagnostics = check(&["invalid"]);
+    let rendered = render(&diagnostics);
+    // The second definition of the type is reported, at its x-conceptory-defines
+    assert_eq!(
+        line_of(&diagnostics, "type-duplicate", "types/second.md"),
+        Some(10),
+        "{rendered}"
+    );
+    assert_eq!(
+        line_of(&diagnostics, "type-duplicate", "types/first.md"),
+        None,
+        "{rendered}"
+    );
+    assert_eq!(
+        line_of(&diagnostics, "type-schema", "types/broken.md"),
+        Some(11),
+        "{rendered}"
+    );
+}
+
+#[test]
+fn unknown_conceptory_keys_are_rejected() {
+    let diagnostics = check(&["invalid"]);
+    assert!(
+        mentions(
+            &diagnostics,
+            "schema",
+            "types/first.md",
+            "x-conceptory-owner"
+        ),
+        "{}",
+        render(&diagnostics)
+    );
+}
+
+#[test]
+fn local_definitions_take_precedence_over_built_in_ones() {
+    // The local definition of ADR in another checked OKF bundle requires `reviewed`
+    let diagnostics = check(&["valid", "override"]);
+    assert!(
+        mentions(&diagnostics, "schema", "adr/0000-sample.md", "reviewed"),
+        "{}",
+        render(&diagnostics)
+    );
+}
+
 #[test]
 fn duplicate_terms_are_detected_across_bundles() {
     // Each OKF bundle satisfies the rules on its own

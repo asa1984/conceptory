@@ -18,6 +18,10 @@ const DEFINES_KEY: &str = "x-conceptory-defines";
 /// Key of the JSON Schema that a `DocumentType` document defines
 const SCHEMA_KEY: &str = "x-conceptory-schema";
 
+/// Base URI of a type's schema that has no `$id`. Each type's validator is built separately, so the
+/// types can share it
+const TYPE_SCHEMA_ID: &str = "urn:conceptory:type";
+
 /// The conventions that every type shares, applied on top of each type's schema
 const DOCUMENT_SCHEMA: &str = include_str!("document.schema.json");
 
@@ -61,7 +65,7 @@ pub fn check(bundles: &[Bundle], builtin: &Bundle, out: &mut Vec<Diagnostic>) {
         if let Some(first) = local.insert(name, definition.file) {
             out.push(Diagnostic::new(
                 &definition.file.display,
-                definition.file.line_containing(DEFINES_KEY),
+                definition.file.line_of_key(DEFINES_KEY),
                 "type-duplicate",
                 format!("type `{name}` は {} でも定義されています", first.display),
             ));
@@ -109,7 +113,7 @@ fn definition(file: &MarkdownFile, local: bool) -> Option<(&str, Definition<'_>)
         return None;
     }
     let name = file.str_field(DEFINES_KEY)?;
-    let schema = file.field(SCHEMA_KEY).filter(|schema| schema.is_object())?;
+    let schema = file.field(SCHEMA_KEY)?;
     Some((name, Definition {
         file,
         schema,
@@ -129,8 +133,16 @@ fn build(
     document_id: &str,
     out: &mut Vec<Diagnostic>,
 ) -> Option<Validator> {
+    // Give the type's schema a base URI of its own, so that references such as `#/$defs/...` in it
+    // resolve within it rather than within the wrapper
+    let mut own = definition.schema.clone();
+    if let Value::Object(object) = &mut own {
+        object
+            .entry("$id")
+            .or_insert_with(|| Value::from(TYPE_SCHEMA_ID));
+    }
     let schema = json!({
-        "allOf": [{ "$ref": document_id }, definition.schema],
+        "allOf": [{ "$ref": document_id }, own],
         "properties": { "type": { "const": name } },
         "patternProperties": { "^x-(?!conceptory-)": true },
         "unevaluatedProperties": false,
@@ -146,7 +158,7 @@ fn build(
             if definition.local {
                 out.push(Diagnostic::new(
                     &definition.file.display,
-                    definition.file.line_containing(SCHEMA_KEY),
+                    definition.file.line_of_key(SCHEMA_KEY),
                     "type-schema",
                     format!("type `{name}` のスキーマを構築できません: {error}"),
                 ));
@@ -170,7 +182,7 @@ fn check_file(
         .map(|(key, replacement)| {
             out.push(Diagnostic::new(
                 &file.display,
-                file.line_containing(&format!("{key}:")),
+                file.line_of_key(key),
                 "renamed-key",
                 format!("`{key}` は使いません。{replacement}"),
             ));

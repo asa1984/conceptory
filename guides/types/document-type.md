@@ -61,6 +61,6 @@ x-conceptory-schema:
 
 `x-conceptory-defines` には、この文書が定義する type の値を書く。文書の `type` がこの値と一致するときに、その文書を検査する。大文字と小文字や空白の違いは区別する。
 
-`x-conceptory-schema` には、この type の frontmatter が満たす JSON Schema（draft 2020-12）を書く。ただし、すべての type に共通する規約（`title` や `tags` の形、`status` と `superseded_by`、`x-conceptory-terms` など）と、`type` がこの値であることは conceptory CLI が加えるので、スキーマには type に固有の規約だけを書く。frontmatter にはスキーマと共通の規約が定めるキーしか書けないが、`x-` で始まり `x-conceptory-` で始まらないキーは、ほかのツールが加えたキーとみなして受け入れる。
+`x-conceptory-schema` には、この type の frontmatter が満たす JSON Schema（draft 2020-12）を書く。ただし、すべての type に共通する規約（`title` や `tags` の形、`status` と `superseded_by`、`x-conceptory-terms` など）と、`type` がこの値であることは conceptory CLI が加えるので、スキーマには type に固有の規約だけを書く。frontmatter にはスキーマと共通の規約が定めるキーしか書けないが、`x-` で始まり `x-conceptory-` で始まらないキーは、ほかのツールが加えたキーとみなして受け入れる。未知のキーを拒否する規則も conceptory CLI が加えるので、スキーマに `additionalProperties` や `unevaluatedProperties` を書かない。書くと、共通の規約が定めるキーや拡張キーまで拒否される。
 
 本文には、`## テンプレート` の節にこの type の文書のテンプレートを書き、`## 書き方` の節にテンプレートだけでは伝わらない方針を書く。テンプレートは frontmatter を含めて Markdown のコードブロックに書き、書き手はそれを複製して文書を書き始める。

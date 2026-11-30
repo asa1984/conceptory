@@ -119,7 +119,7 @@ fn check_superseded_by(bundle: &Bundle, file: &MarkdownFile, out: &mut Vec<Diagn
     let Some(rel) = value.strip_prefix('/') else {
         return;
     };
-    let line = file.line_containing("superseded_by");
+    let line = file.line_of_key("superseded_by");
     if rel == file.rel {
         out.push(Diagnostic::new(
             &file.display,

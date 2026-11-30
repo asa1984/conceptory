@@ -12,6 +12,9 @@ x-conceptory-schema:
   required: [title]
   properties:
     priority:
+      $ref: "#/$defs/priority"
+  $defs:
+    priority:
       type: integer
       minimum: 1
 ---

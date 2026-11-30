@@ -90,6 +90,17 @@ impl MarkdownFile {
             .position(|line| line.contains(needle))
             .map_or(1, |i| i + 1)
     }
+
+    /// Line number of the top-level frontmatter key `key`, or 1 if there is none
+    pub fn line_of_key(&self, key: &str) -> usize {
+        self.source
+            .lines()
+            .position(|line| {
+                line.strip_prefix(key)
+                    .is_some_and(|rest| rest.starts_with(':'))
+            })
+            .map_or(1, |i| i + 1)
+    }
 }
 
 impl Bundle {
