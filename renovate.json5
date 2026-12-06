@@ -15,6 +15,7 @@
         "http-body-util",
         "ignore",
         "jsonschema",
+        "notify-debouncer-full",
         "tokio-stream",
         "tower",
       ],
