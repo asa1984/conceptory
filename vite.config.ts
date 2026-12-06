@@ -46,11 +46,11 @@ export default defineConfig({
           "check:actions",
           "check:ast-grep",
           "check:catalog",
-          "check:contract-tests",
           "check:package",
           "check:skills",
           "check:files",
           "check:renovate",
+          "check:renovate-automerge",
           "check:rust",
           "check:toml",
           "okf:check",
@@ -71,10 +71,6 @@ export default defineConfig({
       },
       "check:catalog": {
         command: "node scripts/check-catalog.ts",
-        cache: false,
-      },
-      "check:contract-tests": {
-        command: "node scripts/check-contract-tests.ts",
         cache: false,
       },
       // Installs the tarball of @asa1984/conceptory into a temporary project and loads its configs.
@@ -98,6 +94,11 @@ export default defineConfig({
         // Run through a shell to expand the glob.
         command:
           "sh -c 'renovate-config-validator --strict --no-global renovate/*.json5 renovate.json5'",
+        cache: false,
+      },
+      // Checks that a test vouches for each crate whose 0.x minor updates renovate.json5 automerges.
+      "check:renovate-automerge": {
+        command: "node scripts/check-renovate-automerge.ts",
         cache: false,
       },
       "check:rust": {
