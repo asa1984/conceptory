@@ -190,16 +190,25 @@ async fn static_file(uri: Uri) -> Response {
     assets::serve(uri.path())
 }
 
-// renovate-automerge: http-body-util, tower
-// Only these tests use the crates, to send requests to the router.
+// renovate-automerge: axum, http-body-util, tokio-stream, tower
+// The tests run every route, the Host and Origin guard, Server-Sent Events and the server on a
+// socket. Only the tests use http-body-util and tower, to send requests to the router.
 #[cfg(test)]
 #[allow(
     clippy::missing_panics_doc,
     reason = "tests report failures by panicking"
 )]
 mod tests {
+    use std::{
+        env,
+        io::{Read as _, Write as _},
+        net::TcpStream,
+        process,
+    };
+
     use axum::{body::Body, http::Request as HttpRequest};
     use http_body_util::BodyExt as _;
+    use tokio::{net::TcpListener, time::timeout};
     use tower::ServiceExt as _;
 
     use super::*;
@@ -288,5 +297,104 @@ mod tests {
         let outside = root().join("../../okf.rs").display().to_string();
         let traversal = send(&format!("/files?path={outside}"), &[HOST]).await;
         assert_eq!(traversal.status(), StatusCode::NOT_FOUND);
+    }
+
+    /// Reads the next chunk of a streamed body, failing if none arrives in time.
+    async fn next_chunk(body: &mut Body) -> String {
+        let frame = timeout(Duration::from_secs(5), body.frame())
+            .await
+            .expect("a chunk arrives in time")
+            .expect("the stream is open")
+            .expect("can read the chunk");
+        let data = frame.into_data().expect("the frame is data");
+        String::from_utf8(data.to_vec()).expect("chunk is UTF-8")
+    }
+
+    #[tokio::test]
+    async fn sends_hello_and_then_updates_as_server_sent_events() {
+        let root = env::temp_dir().join(format!("conceptory-server-{}-sse", process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(&root).expect("can create the directory");
+        fs::write(
+            root.join("index.md"),
+            "---\nokf_version: \"0.3\"\n---\n\n# Root\n",
+        )
+        .expect("can write the file");
+        fs::write(root.join("a.md"), "---\ntype: Note\n---\n\n# A\n").expect("can write the file");
+        let state = Arc::new(State::new(vec![root.clone()]).expect("can load the bundle"));
+
+        let response = router(Arc::clone(&state), PORT, Vec::new())
+            .oneshot(
+                HttpRequest::builder()
+                    .uri("/api/events")
+                    .header(HOST.0, HOST.1)
+                    .body(Body::empty())
+                    .expect("can build the request"),
+            )
+            .await
+            .expect("returns a response");
+        assert_eq!(response.status(), StatusCode::OK);
+        assert_eq!(
+            response.headers().get(header::CONTENT_TYPE),
+            Some(&"text/event-stream".parse().expect("is a header value"))
+        );
+        let mut body = response.into_body();
+
+        let hello = next_chunk(&mut body).await;
+        assert!(hello.starts_with("event: hello\ndata: {"), "{hello}");
+        assert!(hello.contains(&state.server_id), "{hello}");
+        assert!(hello.ends_with("\n\n"), "{hello}");
+
+        fs::write(root.join("a.md"), "---\ntype: Note\n---\n\n# A\n\nBody.\n")
+            .expect("can write the file");
+        state.reload();
+        let update = next_chunk(&mut body).await;
+        assert!(update.starts_with("event: update\ndata: {"), "{update}");
+        assert!(update.contains("\"revision\":1"), "{update}");
+    }
+
+    #[tokio::test]
+    async fn serves_requests_on_a_socket() {
+        let listener = TcpListener::bind("127.0.0.1:0")
+            .await
+            .expect("can bind a port");
+        let port = listener.local_addr().expect("has an address").port();
+        let state = State::new(vec![root()]).expect("can load the fixture");
+        let server = tokio::spawn(
+            axum::serve(listener, router(Arc::new(state), port, Vec::new())).into_future(),
+        );
+
+        let get = |path: &'static str| {
+            tokio::task::spawn_blocking(move || {
+                let mut stream = TcpStream::connect(("127.0.0.1", port)).expect("can connect");
+                write!(
+                    stream,
+                    "GET {path} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: close\r\n\r\n"
+                )
+                .expect("can send the request");
+                let mut response = String::new();
+                stream
+                    .read_to_string(&mut response)
+                    .expect("can read the response");
+                response
+            })
+        };
+
+        let overview = get("/api/overview").await.expect("request completes");
+        assert!(overview.starts_with("HTTP/1.1 200 OK\r\n"), "{overview}");
+        assert!(overview.contains("\"revision\":0"), "{overview}");
+
+        // `/` falls back to the embedded viewer, which answers with HTML whether or not the viewer
+        // was built
+        let index = get("/").await.expect("request completes");
+        assert!(!index.starts_with("HTTP/1.1 404"), "{index}");
+        assert!(
+            index
+                .to_ascii_lowercase()
+                .contains("content-type: text/html"),
+            "{index}"
+        );
+
+        server.abort();
     }
 }
