@@ -9,6 +9,7 @@
   "devDependencies": {
     "@asa1984/conceptory": "workspace:*",
     "@types/node": "catalog:",
+    "json5": "catalog:",
     "textlint": "catalog:",
     "textlint-filter-rule-comments": "catalog:",
     "vite-plus": "catalog:"

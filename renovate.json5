@@ -4,4 +4,15 @@
   // The workflow renovate-follow-up commits to Renovate's branches what Renovate cannot update.
   // Without this, Renovate treats those branches as edited by someone else and stops rebasing them.
   gitIgnoredAuthors: ["206341056+asa1984-swampman[bot]@users.noreply.github.com"],
+  packageRules: [
+    {
+      // scripts/check-contract-tests.ts checks that these are the crates with a contract test.
+      description: "Automerge minor updates of 0.x crates whose behavior a contract test pins",
+      matchManagers: ["cargo"],
+      matchPackageNames: ["globset", "ignore", "jsonschema"],
+      matchUpdateTypes: ["minor"],
+      matchCurrentVersion: "/^0\\./",
+      automerge: true,
+    },
+  ],
 }
