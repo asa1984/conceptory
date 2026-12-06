@@ -49,3 +49,47 @@ pub fn start(
     });
     Ok(debouncer)
 }
+
+// renovate-automerge: notify-debouncer-full
+// The test runs the whole path from a change on disk to the reload, which is all that the server
+// uses the crate for.
+#[cfg(test)]
+#[allow(
+    clippy::missing_panics_doc,
+    reason = "tests report failures by panicking"
+)]
+mod tests {
+    use tokio::time::{Instant, timeout};
+
+    use super::*;
+    use crate::{
+        snapshot::Event,
+        testing::{bundle, write_a},
+    };
+
+    #[tokio::test]
+    async fn reloads_after_a_file_changes() {
+        let root = bundle("watch");
+        let state = Arc::new(State::new(vec![root.clone()]).expect("can load the bundle"));
+        let mut events = state.subscribe();
+        let _watcher = start(std::slice::from_ref(&root), Arc::clone(&state)).expect("can watch");
+
+        // A watcher may miss changes made right after it starts, so keep changing the file until
+        // a reload is reported.
+        let deadline = Instant::now() + Duration::from_secs(20);
+        let mut attempt = 0;
+        let event = loop {
+            assert!(Instant::now() < deadline, "no reload was reported");
+            attempt += 1;
+            write_a(&root, &format!("\nAttempt {attempt}.\n"));
+            if let Ok(received) = timeout(Duration::from_secs(2), events.recv()).await {
+                break received.expect("the state is alive");
+            }
+        };
+        assert!(
+            matches!(&event, Event::Changed { changed, .. } if changed == &[root.join("a.md").display().to_string()]),
+            "{event:?}"
+        );
+        assert!(state.snapshot().revision >= 1);
+    }
+}

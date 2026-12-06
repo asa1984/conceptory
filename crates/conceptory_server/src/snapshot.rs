@@ -146,23 +146,10 @@ fn build(roots: &[PathBuf]) -> Result<View, conceptory_okf::Error> {
     reason = "tests report failures by panicking"
 )]
 mod tests {
-    use std::{env, fs, path::Path};
+    use std::{fs, path::Path};
 
     use super::*;
-
-    /// Creates an OKF bundle in a separate temporary directory for each test
-    fn bundle(name: &str) -> PathBuf {
-        let root = env::temp_dir().join(format!("conceptory-server-{}-{name}", process::id()));
-        let _ = fs::remove_dir_all(&root);
-        fs::create_dir_all(&root).expect("can create the directory");
-        fs::write(
-            root.join("index.md"),
-            "---\nokf_version: \"0.3\"\n---\n\n# Root\n",
-        )
-        .expect("can write the file");
-        fs::write(root.join("a.md"), "---\ntype: Note\n---\n\n# A\n").expect("can write the file");
-        root
-    }
+    use crate::testing::{bundle, write_a};
 
     fn state(root: &Path) -> State {
         State::new(vec![root.to_path_buf()]).expect("can load the bundle")
@@ -174,8 +161,7 @@ mod tests {
         let state = state(&root);
         let mut events = state.subscribe();
 
-        fs::write(root.join("a.md"), "---\ntype: Note\n---\n\n# A\n\nBody.\n")
-            .expect("can write the file");
+        write_a(&root, "\nBody.\n");
         state.reload();
         let a = root.join("a.md").display().to_string();
         // The title is unchanged, but the hash in the listed summary changes, so the list is

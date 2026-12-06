@@ -200,10 +200,8 @@ async fn static_file(uri: Uri) -> Response {
 )]
 mod tests {
     use std::{
-        env,
         io::{Read as _, Write as _},
         net::TcpStream,
-        process,
     };
 
     use axum::{body::Body, http::Request as HttpRequest};
@@ -212,6 +210,7 @@ mod tests {
     use tower::ServiceExt as _;
 
     use super::*;
+    use crate::testing::{bundle, write_a};
 
     const PORT: u16 = 7878;
 
@@ -312,15 +311,7 @@ mod tests {
 
     #[tokio::test]
     async fn sends_hello_and_then_updates_as_server_sent_events() {
-        let root = env::temp_dir().join(format!("conceptory-server-{}-sse", process::id()));
-        let _ = fs::remove_dir_all(&root);
-        fs::create_dir_all(&root).expect("can create the directory");
-        fs::write(
-            root.join("index.md"),
-            "---\nokf_version: \"0.3\"\n---\n\n# Root\n",
-        )
-        .expect("can write the file");
-        fs::write(root.join("a.md"), "---\ntype: Note\n---\n\n# A\n").expect("can write the file");
+        let root = bundle("sse");
         let state = Arc::new(State::new(vec![root.clone()]).expect("can load the bundle"));
 
         let response = router(Arc::clone(&state), PORT, Vec::new())
@@ -345,8 +336,7 @@ mod tests {
         assert!(hello.contains(&state.server_id), "{hello}");
         assert!(hello.ends_with("\n\n"), "{hello}");
 
-        fs::write(root.join("a.md"), "---\ntype: Note\n---\n\n# A\n\nBody.\n")
-            .expect("can write the file");
+        write_a(&root, "\nBody.\n");
         state.reload();
         let update = next_chunk(&mut body).await;
         assert!(update.starts_with("event: update\ndata: {"), "{update}");
