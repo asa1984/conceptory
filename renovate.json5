@@ -3,5 +3,5 @@
   extends: ["local>asa1984/conceptory//renovate/default.json5"],
   // The workflow renovate-follow-up commits to Renovate's branches what Renovate cannot update.
   // Without this, Renovate treats those branches as edited by someone else and stops rebasing them.
-  gitIgnoredAuthors: ["41898282+github-actions[bot]@users.noreply.github.com"],
+  gitIgnoredAuthors: ["206341056+asa1984-swampman[bot]@users.noreply.github.com"],
 }

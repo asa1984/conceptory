@@ -17,11 +17,14 @@ concurrency:
 
 jobs:
   update:
+    # The commit this workflow makes starts it again, and there is nothing left to update.
+    if: github.actor != 'asa1984-swampman[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # The environment only allows Renovate's branches and holds the credentials of the GitHub App.
+    environment: renovate-follow-up
     permissions:
-      contents: write
-      actions: write
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -30,28 +33,55 @@ jobs:
       # The pnpm dependencies come from nixpkgs, so their hash does not depend on rust-overlay.
       - run: scripts/update-rust-overlay.sh
       - run: scripts/update-pnpm-deps-hash.sh
-      # Commits through the API, so the checkout keeps no credentials. Each commit changes one file,
-      # whose blob on the branch the other commit leaves as it is.
-      # Renovate ignores commits by github-actions[bot] (renovate.json5), so it keeps rebasing and
-      # automerging the branch. Events from GITHUB_TOKEN start no workflow runs except dispatches,
-      # so this dispatches the check that the branch protection requires on the new commits.
-      - run: |
-          commit() {
-            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/$1" \
-              -f message="$2" \
-              -f content="$(base64 --wrap=0 "$1")" \
-              -f sha="$(git rev-parse "HEAD:$1")" \
-              -f branch="$GITHUB_REF_NAME" >/dev/null
-          }
-          if git diff --quiet flake.lock nix/build.nix; then
-            exit 0
-          fi
-          if ! git diff --quiet flake.lock; then
-            commit flake.lock "build(nix): update rust-overlay for the toolchain in rust-toolchain.toml"
-          fi
-          if ! git diff --quiet nix/build.nix; then
-            commit nix/build.nix "build(nix): update the hash of the viewer's pnpm dependencies"
-          fi
-          gh workflow run pre-merge-check.yaml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
+      - id: diff
+        run: |
+          {
+            echo "files<<EOF"
+            git diff --name-only -- flake.lock nix/build.nix
+            echo EOF
+          } >>"$GITHUB_OUTPUT"
+      # Commits with the token of a GitHub App, since commits with GITHUB_TOKEN start no workflow
+      # runs, and the pull request's runs for them wait for approval. The token is created after the
+      # scripts, which build the updated dependencies, so that they never run while it exists.
+      - if: steps.diff.outputs.files != ''
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.SWAMPMAN_CLIENT_ID }}
+          private-key: ${{ secrets.SWAMPMAN_PRIVATE_KEY }}
+          permission-contents: write
+      # Commits through the API, so the checkout keeps no credentials and GitHub signs the commit.
+      # The commit fails if Renovate has pushed to the branch since, which starts this workflow again.
+      - if: steps.diff.outputs.files != ''
+        run: |
+          body=""
+          additions="[]"
+          for file in $FILES; do
+            case $file in
+              flake.lock) body+="- Update rust-overlay for the toolchain in rust-toolchain.toml."$'\n' ;;
+              nix/build.nix) body+="- Update the hash of the viewer's pnpm dependencies."$'\n' ;;
+            esac
+            additions=$(jq --arg path "$file" --arg contents "$(base64 --wrap=0 "$file")" \
+              '. + [{$path, $contents}]' <<<"$additions")
+          done
+          jq --null-input \
+            --arg repository "$GITHUB_REPOSITORY" \
+            --arg branch "$GITHUB_REF_NAME" \
+            --arg head "$GITHUB_SHA" \
+            --arg body "$body" \
+            --argjson additions "$additions" \
+            '{
+              query: "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }",
+              variables: {
+                input: {
+                  branch: { repositoryNameWithOwner: $repository, branchName: $branch },
+                  expectedHeadOid: $head,
+                  message: { headline: "build(nix): update what Renovate cannot update", body: $body },
+                  fileChanges: { additions: $additions }
+                }
+              }
+            }' |
+            gh api graphql --input - >/dev/null
         env:
-          GH_TOKEN: ${{ github.token }}
+          FILES: ${{ steps.diff.outputs.files }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
