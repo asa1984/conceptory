@@ -9,7 +9,15 @@
       // scripts/check-renovate-automerge.ts checks that a test vouches for each of these crates.
       description: "Automerge minor updates of 0.x crates whose effect on conceptory tests guarantee",
       matchManagers: ["cargo"],
-      matchPackageNames: ["globset", "http-body-util", "ignore", "jsonschema", "tower"],
+      matchPackageNames: [
+        "axum",
+        "globset",
+        "http-body-util",
+        "ignore",
+        "jsonschema",
+        "tokio-stream",
+        "tower",
+      ],
       matchUpdateTypes: ["minor"],
       matchCurrentVersion: "/^0\\./",
       automerge: true,
