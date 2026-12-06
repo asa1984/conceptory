@@ -216,6 +216,9 @@ catalogs:
     github-markdown-css:
       specifier: 5.9.0
       version: 5.9.0
+    json5:
+      specifier: 2.2.3
+      version: 2.2.3
     mathjax:
       specifier: 4.1.3
       version: 4.1.3
@@ -270,6 +273,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      json5:
+        specifier: 'catalog:'
+        version: 2.2.3
       textlint:
         specifier: 'catalog:'
         version: 16.1.4

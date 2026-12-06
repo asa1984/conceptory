@@ -46,6 +46,7 @@ export default defineConfig({
           "check:actions",
           "check:ast-grep",
           "check:catalog",
+          "check:contract-tests",
           "check:package",
           "check:skills",
           "check:files",
@@ -70,6 +71,10 @@ export default defineConfig({
       },
       "check:catalog": {
         command: "node scripts/check-catalog.ts",
+        cache: false,
+      },
+      "check:contract-tests": {
+        command: "node scripts/check-contract-tests.ts",
         cache: false,
       },
       // Installs the tarball of @asa1984/conceptory into a temporary project and loads its configs.
