@@ -117,7 +117,7 @@ Cargo と npm はどちらも、`0.y.z`（y は1以上）から `0.y.z'` への�
 
 ほかに3つの手段を検討し、どれも基準には使わないことにした。cargo-semver-checks は依存の新旧の API の差分を示せるが、利用する側の互換性はコンパイルの成否で分かり、挙動の変化はこのツールでも分からない。カバレッジの閾値は、依存を呼ぶ行を通ったことを示すだけで、その挙動を検証したことは示さない。LLM に変更履歴を読ませて判定させる方法は、同じ入力に対して判定が変わりうるので、必須の status check には向かない。
 
-2026-12-07 の時点で、conceptory は globset、ignore、jsonschema を契約テストで根拠付けている。axum と tokio-stream は、conceptory_server のテストで根拠付けている。このテストは、すべてのルート、Host と Origin の検査、Server-Sent Events、ソケットで待ち受けるサーバーを実行する。tower と http-body-util は、このテストがルーターにリクエストを送るためだけに使う。notify-debouncer-full と opener には根拠にできるテストがない。
+2026-12-07 の時点で、conceptory は globset、ignore、jsonschema を契約テストで根拠付けている。axum と tokio-stream は、conceptory_server のテストで根拠付けている。このテストは、すべてのルート、Host と Origin の検査、Server-Sent Events、ソケットで待ち受けるサーバーを実行する。tower と http-body-util は、このテストがルーターにリクエストを送るためだけに使う。notify-debouncer-full は、ディスク上のファイルの変更から再読み込みまでを実行するテストで根拠付けている。opener には根拠にできるテストがない。
 
 自動でマージするには、Renovate の PR で CI が完走する必要がある。conceptory では、Renovate が更新できない flake.lock と nix/build.nix を renovate-follow-up ワークフローが Renovate のブランチにコミットする。これまでは `GITHUB_TOKEN` でコミットしていたので、コミットに対する pull request のワークフローが承認待ちになり、必須の status check が通らなかった。そこで、GitHub App のトークンでコミットし、通常の push と同じように CI を起動させる。
 

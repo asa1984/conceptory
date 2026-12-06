@@ -6,6 +6,8 @@
 mod assets;
 mod http;
 mod snapshot;
+#[cfg(test)]
+mod testing;
 mod watch;
 
 use std::{
