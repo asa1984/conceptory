@@ -6,11 +6,22 @@
   // Override the Monday schedule set by config:best-practices.
   lockFileMaintenance: {
     schedule: ["* * * * 5,6"],
+    automerge: true,
   },
+  // matchCurrentVersion matches the locked version when there is a lock file. Cargo and npm treat a
+  // patch update of 0.y.z with y >= 1 as compatible, but any update of 0.0.z or a minor update of
+  // 0.y.z as breaking.
   packageRules: [
     {
-      matchUpdateTypes: ["minor", "patch"],
+      matchUpdateTypes: ["minor"],
       matchCurrentVersion: "!/^0/",
+      groupName: "non-major dependencies",
+      groupSlug: "non-major",
+      automerge: true,
+    },
+    {
+      matchUpdateTypes: ["patch"],
+      matchCurrentVersion: "!/^0\\.0\\./",
       groupName: "non-major dependencies",
       groupSlug: "non-major",
       automerge: true,

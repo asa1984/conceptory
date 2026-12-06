@@ -4,8 +4,6 @@ on:
   pull_request:
   push:
     branches: [main]
-  # The workflow renovate-follow-up dispatches this for the commits it makes on Renovate's branches.
-  workflow_dispatch:
 
 permissions: {}
 
