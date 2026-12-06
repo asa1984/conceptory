@@ -11,13 +11,14 @@ on:
 
 permissions: {}
 
+# The commit this workflow makes starts it again, and there is nothing left to update. That run must
+# not cancel the one that made the commit.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.actor != 'asa1984-swampman[bot]' }}
 
 jobs:
   update:
-    # The commit this workflow makes starts it again, and there is nothing left to update.
     if: github.actor != 'asa1984-swampman[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 30
