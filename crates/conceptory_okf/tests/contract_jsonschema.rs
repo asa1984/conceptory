@@ -1,6 +1,7 @@
 //! Pins how frontmatter is validated against the schemas of types, which jsonschema decides.
 //!
 //! The tests pin where each violation is reported rather than how jsonschema words it.
+// renovate-automerge: jsonschema
 #![allow(clippy::expect_used, clippy::missing_panics_doc)]
 
 use std::path::Path;

@@ -1,4 +1,5 @@
 //! Pins which files the file name check walks, which ignore decides.
+// renovate-automerge: ignore
 #![allow(clippy::expect_used, clippy::missing_panics_doc)]
 
 mod common;

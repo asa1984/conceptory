@@ -6,10 +6,10 @@
   gitIgnoredAuthors: ["206341056+asa1984-swampman[bot]@users.noreply.github.com"],
   packageRules: [
     {
-      // scripts/check-contract-tests.ts checks that these are the crates with a contract test.
-      description: "Automerge minor updates of 0.x crates whose behavior a contract test pins",
+      // scripts/check-renovate-automerge.ts checks that a test vouches for each of these crates.
+      description: "Automerge minor updates of 0.x crates whose effect on conceptory tests guarantee",
       matchManagers: ["cargo"],
-      matchPackageNames: ["globset", "ignore", "jsonschema"],
+      matchPackageNames: ["globset", "http-body-util", "ignore", "jsonschema", "tower"],
       matchUpdateTypes: ["minor"],
       matchCurrentVersion: "/^0\\./",
       automerge: true,

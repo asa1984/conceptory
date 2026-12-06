@@ -190,6 +190,8 @@ async fn static_file(uri: Uri) -> Response {
     assets::serve(uri.path())
 }
 
+// renovate-automerge: http-body-util, tower
+// Only these tests use the crates, to send requests to the router.
 #[cfg(test)]
 #[allow(
     clippy::missing_panics_doc,

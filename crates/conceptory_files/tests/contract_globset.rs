@@ -1,4 +1,5 @@
 //! Pins how the patterns of the file name check match paths, which globset decides.
+// renovate-automerge: globset
 #![allow(clippy::expect_used, clippy::missing_panics_doc)]
 
 mod common;
