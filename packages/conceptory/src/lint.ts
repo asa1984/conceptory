@@ -46,7 +46,22 @@ const categoryExceptions = {
   "eslint/no-undef": "off",
   // Types already describe parameters and return values, so don't repeat them in JSDoc.
   "jsdoc/require-param": "off",
+  "jsdoc/require-param-type": "off",
   "jsdoc/require-returns": "off",
+  "jsdoc/require-returns-type": "off",
+  "jsdoc/require-throws-type": "off",
+  "jsdoc/require-yields-type": "off",
+  // It reports a value and a type sharing a name as a redeclaration. The TypeScript type checker
+  // detects actual redeclarations.
+  "eslint/no-redeclare": "off",
+  // Other rules report the same code, so a disable comment would have to name both. The type-aware
+  // typescript rules replace the first three.
+  "eslint/require-await": "off",
+  "eslint/no-throw-literal": "off",
+  "eslint/prefer-promise-reject-errors": "off",
+  "eslint/no-negated-condition": "off",
+  // Comments such as TODO record remaining work next to the code it concerns.
+  "eslint/no-warning-comments": "off",
   // It doesn't understand exhaustive switches, so functions that return in every case violate it.
   // noImplicitReturns and switch-exhaustiveness-check detect missing returns.
   "typescript/consistent-return": "off",
@@ -55,7 +70,14 @@ const categoryExceptions = {
   "unicorn/prefer-query-selector": "off",
   // Line counts measure formatting and markup rather than complexity, and splitting code to meet
   // them scatters it. Limits on nesting keep complexity in check instead.
+  "eslint/max-lines": "off",
   "eslint/max-lines-per-function": "off",
+  // Modules are divided by cohesion, not by the number of classes. Closely related classes, such
+  // as a family of error classes, belong in one module.
+  "eslint/max-classes-per-file": "off",
+  // The number of imported modules doesn't measure coupling, and splitting a module to reduce it
+  // hides dependencies behind intermediate modules instead of removing them.
+  "import/max-dependencies": "off",
 } as const;
 
 export const lint: OxlintConfig & Required<Pick<OxlintConfig, "overrides">> = {
@@ -70,6 +92,10 @@ export const lint: OxlintConfig & Required<Pick<OxlintConfig, "overrides">> = {
     ...categoryExceptions,
     ...styleRules,
     ...restrictionRules,
+    // An argument for a required parameter whose type includes undefined can't be omitted.
+    "unicorn/no-useless-undefined": ["error", { checkArguments: false }],
+    // Event handlers such as () => setOpen(true) are idiomatic.
+    "typescript/no-confusing-void-expression": ["error", { ignoreArrowShorthand: true }],
     // CSS takes effect just by being imported.
     "import/no-unassigned-import": ["error", { allow: ["**/*.css", "**/style/*"] }],
   },
