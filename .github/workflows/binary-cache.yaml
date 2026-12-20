@@ -95,9 +95,11 @@ jobs:
           extra-conf: always-allow-substitutes = true
       - run: nix build --no-link --max-jobs 0 .#conceptory .#ast-grep-rules .#link-ast-grep-rules
       # The largest of the inputs that pre-merge-check takes from the cache: the CI packages,
-      # including the Rust toolchain, and the dependencies that crane builds and vendors.
+      # including the Rust toolchain, and the dependencies that crane builds in each profile and
+      # vendors.
       - if: matrix.runner == 'ubuntu-latest'
         run: >-
           nix build --no-link --max-jobs 0 .#ci
+          .#checks.x86_64-linux.conceptory.cargoArtifacts
           .#checks.x86_64-linux.clippy.cargoArtifacts
           .#checks.x86_64-linux.clippy.cargoVendorDir

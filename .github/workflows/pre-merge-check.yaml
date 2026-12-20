@@ -37,7 +37,10 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-nix
       - uses: ./.github/actions/setup-workspace
-      - run: vp run check
+      - run: vp run check:ci
+        env:
+          # Every run builds from scratch, so incremental compilation only adds work.
+          CARGO_INCREMENTAL: "0"
 
   pre-merge-check:
     if: always()

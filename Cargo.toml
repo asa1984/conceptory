@@ -47,6 +47,14 @@ tokio = { version = "=1.54.2", features = [
 tokio-stream = { version = "=0.1.19", features = ["sync"] }
 tower = { version = "=0.5.3", features = ["util"] }
 
+# Generating and linking debuginfo takes much of a dev build. Line tables still give backtraces
+# file and line numbers, which dependencies rarely need.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
 [workspace.lints.rust]
 unsafe_code = "forbid"
 rust_2018_idioms = { level = "deny", priority = -1 }
