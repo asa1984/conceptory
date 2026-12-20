@@ -30,8 +30,21 @@ let
     inherit version;
     strictDeps = true;
   };
-  # Build only the dependencies first and share them between the package and the checks.
-  cargoArtifacts = craneLib.buildDepsOnly commonArgs;
+  # Build only the dependencies first, once for each profile. The package builds in release, which
+  # needs neither the metadata of `cargo check` nor the dev-dependencies.
+  cargoArtifacts = craneLib.buildDepsOnly (
+    commonArgs
+    // {
+      buildPhaseCargoCommand = "cargoWithProfile build --locked";
+      doCheck = false;
+    }
+  );
+  # The clippy and test checks build in the dev profile, which compiles much faster than release.
+  # The empty profile runs cargo without --profile, as `cargo clippy` and `cargo test` run locally.
+  devArgs = commonArgs // {
+    CARGO_PROFILE = "";
+  };
+  devCargoArtifacts = craneLib.buildDepsOnly (devArgs // { pname = "conceptory-dev"; });
 
   # The viewer SPA embedded in the conceptory CLI.
   viewer = pkgs.stdenv.mkDerivation (finalAttrs: {
@@ -94,6 +107,8 @@ in
     craneLib
     commonArgs
     cargoArtifacts
+    devArgs
+    devCargoArtifacts
     viewer
     ;
 

@@ -145,17 +145,17 @@
             # Nothing builds on the target directories of clippy and the tests, so their outputs leave
             # them out. Otherwise each revision would add hundreds of MB to the binary cache.
             clippy = build.craneLib.cargoClippy (
-              build.commonArgs
+              build.devArgs
               // {
-                inherit (build) cargoArtifacts;
+                cargoArtifacts = build.devCargoArtifacts;
                 cargoClippyExtraArgs = "--all-targets -- --deny warnings";
                 doInstallCargoArtifacts = false;
               }
             );
             test = build.craneLib.cargoTest (
-              build.commonArgs
+              build.devArgs
               // {
-                inherit (build) cargoArtifacts;
+                cargoArtifacts = build.devCargoArtifacts;
                 cargoTestExtraArgs = "--workspace";
                 doInstallCargoArtifacts = false;
               }

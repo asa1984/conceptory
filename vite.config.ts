@@ -4,6 +4,25 @@ import { test } from "@asa1984/conceptory/test";
 import { defineConfig } from "vite-plus";
 import { configDefaults } from "vite-plus/test/config";
 
+/**
+ * Checks that the flake's checks do not run. The flake's checks lint and test the Rust code and
+ * validate the Renovate configs.
+ */
+const checksBesideFlake = [
+  "check:actions",
+  "check:ast-grep",
+  "check:catalog",
+  "check:package",
+  "check:skills",
+  "check:files",
+  "check:renovate-automerge",
+  "check:rustfmt",
+  "check:toml",
+  "okf:check",
+  "check:test",
+  "textlint",
+];
+
 export default defineConfig({
   lint: {
     ...lint,
@@ -42,21 +61,13 @@ export default defineConfig({
       // Runs every check in the repository in addition to formatting, linting, and type checking.
       check: {
         command: "vp check",
-        dependsOn: [
-          "check:actions",
-          "check:ast-grep",
-          "check:catalog",
-          "check:package",
-          "check:skills",
-          "check:files",
-          "check:renovate",
-          "check:renovate-automerge",
-          "check:rust",
-          "check:toml",
-          "okf:check",
-          "check:test",
-          "textlint",
-        ],
+        dependsOn: [...checksBesideFlake, "check:renovate", "check:rust"],
+        cache: false,
+      },
+      // CI runs this beside `nix flake check` so that the two do not run the same checks.
+      "check:ci": {
+        command: "vp check",
+        dependsOn: checksBesideFlake,
         cache: false,
       },
       "check:actions": {
@@ -102,7 +113,11 @@ export default defineConfig({
         cache: false,
       },
       "check:rust": {
-        command: ["cargo fmt --check", "cargo clippy --all-targets -- -D warnings", "cargo test"],
+        command: ["cargo clippy --all-targets -- -D warnings", "cargo test"],
+        cache: false,
+      },
+      "check:rustfmt": {
+        command: "cargo fmt --check",
         cache: false,
       },
       "check:test": {
