@@ -7,172 +7,172 @@ importers:
     configDependencies: {}
     packageManagerDependencies:
       pnpm:
-        specifier: 12.29.0
-        version: 12.29.0
+        specifier: 12.30.1
+        version: 12.30.1
 
 packages:
 
-  '@pnpm/exe.android-arm64@12.29.0':
-    resolution: {integrity: sha512-ZmPIJSxTwkYLwBTkxkv41jKaNUFL9+0u1rTSrYs+PJo+WJGYQ58LJhMZhaqFWmItcf+yczBevOAVb/FfNPe2Yw==}
+  '@pnpm/exe.android-arm64@12.30.1':
+    resolution: {integrity: sha512-vP//qLNR13NEMyt2k7IugSKuo0J8txrborD8n81V5TToAIprkJl59xlsgTVwWHAop5sF9PjnqPa2+Gzkrzl8/A==}
     cpu: [arm64]
     os: [android]
 
-  '@pnpm/exe.android-x64@12.29.0':
-    resolution: {integrity: sha512-GmerSw4ZcDDwWLBovWyx9G/BW+NqMTa1a0c5shkbga/8ONTlL0zdR0cDeFoP24u2TFq8KehAEmYdyAf8W+BZNA==}
+  '@pnpm/exe.android-x64@12.30.1':
+    resolution: {integrity: sha512-h25bPUH/RcVOcL4btwGCSmoVqlh39zMemquDYoV6qvlg7G8JPywgr4BDwZO4mbOrrbUtjQ3huRaxXFgbJhYeFg==}
     cpu: [x64]
     os: [android]
 
-  '@pnpm/exe.darwin-arm64@12.29.0':
-    resolution: {integrity: sha512-TORKHG9GItCv7/14kQ6zZXSn/bygexOmhQGQnGHNVMjOZnIGO//3tgyXFJGYUhsVCst9F3JllzvWfFikxpE9HA==}
+  '@pnpm/exe.darwin-arm64@12.30.1':
+    resolution: {integrity: sha512-rnNTOxN6qZ+RfaJ6Dzz9DYBJ+RAL5vsnpOQMhUMZEreDoi1HRQrGKTQkPSFh9heSIOpsDEULIe0pejVuWx1kBA==}
     cpu: [arm64]
     os: [darwin]
 
-  '@pnpm/exe.darwin-x64@12.29.0':
-    resolution: {integrity: sha512-/zm+wzVr5L3KUXobSRf7o2XKKxwF4wuD+b0XiuvvU2vRvRi8QsBgDr1YBkZekaHzl879Rnmqa1KJOxcriby0eA==}
+  '@pnpm/exe.darwin-x64@12.30.1':
+    resolution: {integrity: sha512-Fo0assAvE6GwhIs1T5G85y66SEpJnZlSxKMvE1FhF7HZK8SI+jP17iZZ1iBSJerhrG3sRbmXAdxPADRWVfXDzg==}
     cpu: [x64]
     os: [darwin]
 
-  '@pnpm/exe.freebsd-x64@12.29.0':
-    resolution: {integrity: sha512-XhKuxemgNKnVofGv/p0CLD16h6pCxwYmueBYEU4perAa7aGLlMlXb8LiuXozH1rDEg0TdHu1hUSGH38sX/NHsQ==}
+  '@pnpm/exe.freebsd-x64@12.30.1':
+    resolution: {integrity: sha512-xX1uIi8cOgrqXD+FG7se+7L/cXh2rQxRxnfOEZWe1T6FF0bS46q5lfzK846UoQVsKIHtBn02hpWX8X263hulLQ==}
     cpu: [x64]
     os: [freebsd]
 
-  '@pnpm/exe.linux-arm64-musl@12.29.0':
-    resolution: {integrity: sha512-QLxTQdIv48YhEDVpqjjWPO1DHOalo0mHKf64yxwFpItf0M1oJS9+DdGj2OKB6g65ZIB9RAsImV4rOl66Zm/VqQ==}
+  '@pnpm/exe.linux-arm64-musl@12.30.1':
+    resolution: {integrity: sha512-ekXoLYK9QA8SNjtjGbO88qP5o8foZOVIM/EvgaZZ2UwEKA83Ww9HWlJ4CP7fQgJnh77KoXD6T+z7xESlzmvbaQ==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@pnpm/exe.linux-arm64@12.29.0':
-    resolution: {integrity: sha512-tejnXtwjwGTI/vmQU5oX5ixkL0EWtLh0Hdi2o+ULaMNxMHMX4nYmV6WXOI4btYxHpC1bz3vx9XhVl4urDg5I3g==}
+  '@pnpm/exe.linux-arm64@12.30.1':
+    resolution: {integrity: sha512-3SiAKy6D4+Fs7jy3xNIdL1bt1Ag9DD8K5FGBhEV5ouMZXJ8XBcBEdqZrdypwoU3r58m/nd9qy9pRkaMwnapeRg==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-loong64@12.29.0':
-    resolution: {integrity: sha512-Ygo4BKonDop7DmVHOsR6WAdMQbZRGAGbfKByn1GCdpH6F34rDUnsWgife3T4llhy4eNcDMp7KDgkhs3qve+rfw==}
+  '@pnpm/exe.linux-loong64@12.30.1':
+    resolution: {integrity: sha512-l3gd+nA85+MrVu/2xKQ86vUhDNQiBUhWv8oSpUAoBopdub1+W3DxQnCkmqmHLcoH8RH9qWdCxKeNFI5VOGlELw==}
     cpu: [loong64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-ppc64@12.29.0':
-    resolution: {integrity: sha512-wVfbR0Tydxj2Fpa/Cc3jQl0slz3FnPhjzuQ36qLgG1fgNLw5T4kfGjjJenXjZuJMXSKDyJM62TlFQ6aBMtoQ9g==}
+  '@pnpm/exe.linux-ppc64@12.30.1':
+    resolution: {integrity: sha512-xU0tWYGWKV6StXo4dnbXpfkz16Pa0XFnt2FoN25TNUSEXJE81GtOIfypy0B9rM0uYHCG+h0M0pHZhSm/5AFeTw==}
     cpu: [ppc64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-riscv64@12.29.0':
-    resolution: {integrity: sha512-NSR1TLEBufeEyMay1wJFJHcYEcUUxsmN9rtItggiXRKRf2bVI5OxEL7K+QG2PCY7vPc5Nie6Rg6AsHlw9wExnQ==}
+  '@pnpm/exe.linux-riscv64@12.30.1':
+    resolution: {integrity: sha512-V7OxFl3FBtXDrpNtPTltfBDRDqmhZyWOavQ5N8egcJPKeFSp4KFan1cXHDIG9yTJVviL1YttlX2joJPL1ZEfIw==}
     cpu: [riscv64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-s390x@12.29.0':
-    resolution: {integrity: sha512-w6q9l2BTxBw1GlhYFHES8bxD8PvAFMb9EUH9ZlTkl39jowuKsOhW1buvLCGbj1U8V1mpHQ3hARG10OnxIu4n6g==}
+  '@pnpm/exe.linux-s390x@12.30.1':
+    resolution: {integrity: sha512-CXyJcKULCOWckdJGFV2zukres45JigcZo6eCY2pNNRfDqO9nvUGKCFxdigLinkINAXtfZJyvO+Zb9AEZaE4Vmw==}
     cpu: [s390x]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-x64-musl@12.29.0':
-    resolution: {integrity: sha512-zUBAx9QItglXuR1ds6BYCNi/K+jYzIshfOUZca8wrbarVv9l6dsck7YDTV5Lu/I5slG5+N83wo7txij9azzdnQ==}
+  '@pnpm/exe.linux-x64-musl@12.30.1':
+    resolution: {integrity: sha512-LscuMHK2bXLBdDZFRmuNz6oNxFXtbdCxRZ4A5r0gEkhAhRa289H0addQWcWS55QrRA/scZ4sa/iFFfxqLmjwjw==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@pnpm/exe.linux-x64@12.29.0':
-    resolution: {integrity: sha512-mDruKCmsGUqjfdPn8UuE8f/AyzOnM4jOOcV+biMlUwTZ2JnmZJ2z0Jn0aszNxaMiBR7np8qKvUq+hp+zHYbTQQ==}
+  '@pnpm/exe.linux-x64@12.30.1':
+    resolution: {integrity: sha512-WMPwIwsKex7d1yHcJt+cbaDV3cgqG26kVf3+0D4lk0UbjdPwi2OpTh2lj7XaeC9yLvcY4ymwwDaK6P+TLrP5aQ==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.netbsd-x64@12.29.0':
-    resolution: {integrity: sha512-kDApgDB2yTTGVbF8JvjdKA+hBSMLrJHImYhRoHoIgvGJw5AZ5SyVImXV3ulZxncYnUTF6390UfO5DG9Yp7seCg==}
+  '@pnpm/exe.netbsd-x64@12.30.1':
+    resolution: {integrity: sha512-YAT0Yzlg6zDy11sbHtIcsgWU7NX8kkLfldk2P8s7wKoD9StrTh6QKJ4Rhzobcb83T2takEBNaw5GdnmzlqsA+g==}
     cpu: [x64]
     os: [netbsd]
 
-  '@pnpm/exe.win32-arm64@12.29.0':
-    resolution: {integrity: sha512-R5Hdr1GMPRQX6gkpYEjkkLZWCJobRKu0hfmQ+F3Fk9wlc3WXBRXYlr9w7eE7/QCAIUOIyO/UW9p8hhlzYOXiHg==}
+  '@pnpm/exe.win32-arm64@12.30.1':
+    resolution: {integrity: sha512-1/3NrPc+MHdlyX3G4O5bwLEduGW70XL60bEO3MROFg6mfbPoL68MewkRKFpgTQHvAjWdDhQB0Q+meGgTlee3Qg==}
     cpu: [arm64]
     os: [win32]
 
-  '@pnpm/exe.win32-x64@12.29.0':
-    resolution: {integrity: sha512-5tZodpAuQ2IDOP3sCDBJwjeq9C0y0vycMOoAUdQzX1urqIcusSRaDy4rwooBLyXZPDbN/0z71kqLTgLfJ9k0MQ==}
+  '@pnpm/exe.win32-x64@12.30.1':
+    resolution: {integrity: sha512-Hbt0eh8yhs+cVO++47lpDbIa37CzlNEWWl+eS9UZh1BNpwdxtF33S0A905EoIbDGq+h773UYqAHBjdiHm2RE1Q==}
     cpu: [x64]
     os: [win32]
 
-  pnpm@12.29.0:
-    resolution: {integrity: sha512-3q6a4pKKUXx0tiL0aCmoYSZcAk2KJvCQDVUaiU8CaVG4w6i/oJzM2hUtNUra4p/eozZn9nrWsZwHlFClI5oocQ==}
+  pnpm@12.30.1:
+    resolution: {integrity: sha512-0JdxXTt7A5M0KP4GdNvOvY/rpz0IoF2eAoATiEa0rv7PVti/gJ/KDNfnNi8o4Wy1/dX82e/9W0QmnamJXUrHqQ==}
     engines: {node: '>=18'}
     hasBin: true
 
 snapshots:
 
-  '@pnpm/exe.android-arm64@12.29.0':
+  '@pnpm/exe.android-arm64@12.30.1':
     optional: true
 
-  '@pnpm/exe.android-x64@12.29.0':
+  '@pnpm/exe.android-x64@12.30.1':
     optional: true
 
-  '@pnpm/exe.darwin-arm64@12.29.0':
+  '@pnpm/exe.darwin-arm64@12.30.1':
     optional: true
 
-  '@pnpm/exe.darwin-x64@12.29.0':
+  '@pnpm/exe.darwin-x64@12.30.1':
     optional: true
 
-  '@pnpm/exe.freebsd-x64@12.29.0':
+  '@pnpm/exe.freebsd-x64@12.30.1':
     optional: true
 
-  '@pnpm/exe.linux-arm64-musl@12.29.0':
+  '@pnpm/exe.linux-arm64-musl@12.30.1':
     optional: true
 
-  '@pnpm/exe.linux-arm64@12.29.0':
+  '@pnpm/exe.linux-arm64@12.30.1':
     optional: true
 
-  '@pnpm/exe.linux-loong64@12.29.0':
+  '@pnpm/exe.linux-loong64@12.30.1':
     optional: true
 
-  '@pnpm/exe.linux-ppc64@12.29.0':
+  '@pnpm/exe.linux-ppc64@12.30.1':
     optional: true
 
-  '@pnpm/exe.linux-riscv64@12.29.0':
+  '@pnpm/exe.linux-riscv64@12.30.1':
     optional: true
 
-  '@pnpm/exe.linux-s390x@12.29.0':
+  '@pnpm/exe.linux-s390x@12.30.1':
     optional: true
 
-  '@pnpm/exe.linux-x64-musl@12.29.0':
+  '@pnpm/exe.linux-x64-musl@12.30.1':
     optional: true
 
-  '@pnpm/exe.linux-x64@12.29.0':
+  '@pnpm/exe.linux-x64@12.30.1':
     optional: true
 
-  '@pnpm/exe.netbsd-x64@12.29.0':
+  '@pnpm/exe.netbsd-x64@12.30.1':
     optional: true
 
-  '@pnpm/exe.win32-arm64@12.29.0':
+  '@pnpm/exe.win32-arm64@12.30.1':
     optional: true
 
-  '@pnpm/exe.win32-x64@12.29.0':
+  '@pnpm/exe.win32-x64@12.30.1':
     optional: true
 
-  pnpm@12.29.0:
+  pnpm@12.30.1:
     optionalDependencies:
-      '@pnpm/exe.android-arm64': 12.29.0
-      '@pnpm/exe.android-x64': 12.29.0
-      '@pnpm/exe.darwin-arm64': 12.29.0
-      '@pnpm/exe.darwin-x64': 12.29.0
-      '@pnpm/exe.freebsd-x64': 12.29.0
-      '@pnpm/exe.linux-arm64': 12.29.0
-      '@pnpm/exe.linux-arm64-musl': 12.29.0
-      '@pnpm/exe.linux-loong64': 12.29.0
-      '@pnpm/exe.linux-ppc64': 12.29.0
-      '@pnpm/exe.linux-riscv64': 12.29.0
-      '@pnpm/exe.linux-s390x': 12.29.0
-      '@pnpm/exe.linux-x64': 12.29.0
-      '@pnpm/exe.linux-x64-musl': 12.29.0
-      '@pnpm/exe.netbsd-x64': 12.29.0
-      '@pnpm/exe.win32-arm64': 12.29.0
-      '@pnpm/exe.win32-x64': 12.29.0
+      '@pnpm/exe.android-arm64': 12.30.1
+      '@pnpm/exe.android-x64': 12.30.1
+      '@pnpm/exe.darwin-arm64': 12.30.1
+      '@pnpm/exe.darwin-x64': 12.30.1
+      '@pnpm/exe.freebsd-x64': 12.30.1
+      '@pnpm/exe.linux-arm64': 12.30.1
+      '@pnpm/exe.linux-arm64-musl': 12.30.1
+      '@pnpm/exe.linux-loong64': 12.30.1
+      '@pnpm/exe.linux-ppc64': 12.30.1
+      '@pnpm/exe.linux-riscv64': 12.30.1
+      '@pnpm/exe.linux-s390x': 12.30.1
+      '@pnpm/exe.linux-x64': 12.30.1
+      '@pnpm/exe.linux-x64-musl': 12.30.1
+      '@pnpm/exe.netbsd-x64': 12.30.1
+      '@pnpm/exe.win32-arm64': 12.30.1
+      '@pnpm/exe.win32-x64': 12.30.1
 
 ---
 lockfileVersion: '9.0'
@@ -238,8 +238,8 @@ catalogs:
       specifier: 4.3.5
       version: 4.3.5
     textlint:
-      specifier: 16.1.4
-      version: 16.1.4
+      specifier: 16.2.0
+      version: 16.2.0
     textlint-filter-rule-comments:
       specifier: 1.3.0
       version: 1.3.0
@@ -278,7 +278,7 @@ importers:
         version: 2.2.3
       textlint:
         specifier: 'catalog:'
-        version: 16.1.4
+        version: 16.2.0
       textlint-filter-rule-comments:
         specifier: 'catalog:'
         version: 1.3.0
@@ -306,7 +306,7 @@ importers:
         version: 26.6.12
       textlint:
         specifier: 'catalog:'
-        version: 16.1.4
+        version: 16.2.0
       vite-plus:
         specifier: 'catalog:'
         version: 1.7.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/ui@5.1.0)(jiti@2.7.0)
@@ -983,49 +983,55 @@ packages:
   '@textlint/ast-node-types@16.1.4':
     resolution: {integrity: sha512-9yH09GTDRxyzjzMsOLVImAZWvM0l5QKuF3t4jMhhz8UJ5DQiRBKE1I3YSlbK8l2FduPMBkyZ+SMrl2IZNO+nMQ==}
 
+  '@textlint/ast-node-types@16.2.0':
+    resolution: {integrity: sha512-SOkoIGK/JHX76CE9QbOubbiVJyFtgM/iMdPhlXVkv9q6f5nClULZ3MLC/Zinp7nwFHy1WLDGNQcLoE+n8dXxNw==}
+
   '@textlint/ast-tester@13.4.1':
     resolution: {integrity: sha512-YSHUR1qDgMPGF5+nvrquEhif6zRJ667xUnfP/9rTNtThIhoTQINvczr5/7xa43F1PDWplL6Curw+2jrE1qHwGQ==}
 
-  '@textlint/ast-tester@16.1.4':
-    resolution: {integrity: sha512-XBPP4E6yMTgeEuhPj5iksnsskiI2GjAr5GlWKqDHnEOB/djwKgbsupZRvKl5pH3uNRnKDCFd9Y9trgf2O/UwOg==}
+  '@textlint/ast-tester@16.2.0':
+    resolution: {integrity: sha512-o1DFYphA384RPvAUqeo5cEj+M5/61FMWez4hfKJocQxqq1RjFZozAyzdoUIG8+aGh23ETJyy0VMOskizsUDcCw==}
 
   '@textlint/ast-traverse@13.4.1':
     resolution: {integrity: sha512-uucuC7+NHWkXx2TX5vuyreuHeb+GFiA83V65I+FnYP5EC4dAMOQ86rTSPrZmCwLz+qIWgfDgihGzPccpj3EZGg==}
 
-  '@textlint/ast-traverse@16.1.4':
-    resolution: {integrity: sha512-zF8mAGt5GZKJcrZVKFKopWgmzdpHbmmmXv1rPV/cGXsbZGQHZ1HVF58zo2hENOPHBDdaw/fbXjR9EowAEPZUGg==}
+  '@textlint/ast-traverse@16.2.0':
+    resolution: {integrity: sha512-aq03e8daM++GMTT5s1ad3+bXKbBGC1BaYvJPB9L22DtAQFXBxGzX88r4d+S6yOFrAHzNdUJJEGDEsk32VP7Xtg==}
 
-  '@textlint/config-loader@16.1.4':
-    resolution: {integrity: sha512-puaKExsOxPEpzokautvfHl1CwiuPqfA5xB4gkyYyQfVntWquOfVU7P4xcjbTyyI6ShGi3ep5+qxvlobYo4sNDQ==}
+  '@textlint/config-loader@16.2.0':
+    resolution: {integrity: sha512-5HLaHNdA+wZU0uaW7lnVfWtYWwSbmcvcRj6cPNiWy7LWIeSSmVfhgTuyEovh15cXx7enYs4gMZ35bx3GEsxqiw==}
 
   '@textlint/feature-flag@13.4.1':
     resolution: {integrity: sha512-qY8gKUf30XtzWMTkwYeKytCo6KPx6milpz8YZhuRsEPjT/5iNdakJp5USWDQWDrwbQf7RbRncQdU+LX5JbM9YA==}
 
-  '@textlint/feature-flag@16.1.4':
-    resolution: {integrity: sha512-iowueW1R99kqXHrP6pbFGCuZ3h61eQryb3X8Y6HzeuP2nvpDTGKQI0VgIDyOW4OoBfzEaOfNGjydbuv9bPxACw==}
+  '@textlint/feature-flag@16.2.0':
+    resolution: {integrity: sha512-MrgzomTz2X4vhfOzl7oit6vdPovdpI2Hg3/DSNORb+AVzzh8JQvTYFtZJpoY4kXEQeJyp8NOUvlrOyRV3H7Oeg==}
 
-  '@textlint/fixer-formatter@16.1.4':
-    resolution: {integrity: sha512-MGcRlW3yPUyNf7p0C4rklptJPl2ZpxsSSQDXRlow8+INSQV0x+6NliQnkRFPD4EatdRaBPKEmIi/CpNGXCUZFg==}
+  '@textlint/fixer-formatter@16.2.0':
+    resolution: {integrity: sha512-FfCQCuJ6t6d4WgisGTFlmnPwtSozg9LVjKsWMcnWF+zXwZFDG2dNLlVMKs7gyZyqKVgkdfoN4hRi/87s3grZLg==}
     engines: {node: '>=22.12.0'}
 
   '@textlint/kernel@13.4.1':
     resolution: {integrity: sha512-r2sUhjPysFjl2Ax37x9AfWkJM8jgKN0bL4SX3xRzOukdcj69Dst5On5qBZtULaVMX1LDkwkdxA6ZEADmq27qQA==}
 
-  '@textlint/kernel@16.1.4':
-    resolution: {integrity: sha512-9vw/tBCMIauUVYiHy2NSPMwRmNMe/jXKEb4+ZOrCCNUtnSemDKobdO3JLL2XJoMljoovZlSnD0al7CBUJUkK7w==}
+  '@textlint/kernel@16.2.0':
+    resolution: {integrity: sha512-XuEbXDqCi51cpIOAZK/GbVAeRUxTv+9IkVHp1q9nGxr3AXjfZ5a2aVz84eY/5OGBUItMsy+sfEWF6RE/fNBADw==}
 
-  '@textlint/linter-formatter@16.1.4':
-    resolution: {integrity: sha512-0YQdJmjrZOsSq48UtvQGq78eq6M/H7btR/9yVcxyGkg4YW5W1jWru6/7MEOy48TCCMA9gNtnFCVohz5sOrklgw==}
+  '@textlint/linter-formatter@16.2.0':
+    resolution: {integrity: sha512-Y2jvdnn1TUxlTHXI0GkeSRiWSEsKzFbL0DWYNziZBeED/zPOMHEb3IeBP42nlFPGvhp1iFHvRf1RrGhp4mF3xg==}
     engines: {node: '>=22.12.0'}
 
   '@textlint/markdown-to-ast@13.4.1':
     resolution: {integrity: sha512-jUa5bTNmxjEgfCXW4xfn7eSJqzUXyNKiIDWLKtI4MUKRNhT3adEaa/NuQl0Mii3Hu3HraZR7hYhRHLh+eeM43w==}
 
-  '@textlint/markdown-to-ast@16.1.4':
-    resolution: {integrity: sha512-MkLkOBCABmjmxDCKfkrPlsG2AX3+mbuaXjn43+dcuz2hrujjxkzPFfcbDdaVaapgC9MME2rXhnXigj5wexC77w==}
+  '@textlint/markdown-to-ast@16.2.0':
+    resolution: {integrity: sha512-TS2tJTPb4EDiatzjlfbl70LSX+FzqbII4yjGHGrp3v4hRSHwA6aBnumrDiH3fDJFND1HYBdojcQzphuX4N8svA==}
 
   '@textlint/module-interop@16.1.4':
     resolution: {integrity: sha512-JpTY21/6CndK+Tr9Ua0ea7tbHU4w6Maox7raLg6sZ95mxox+qW11VuGldRqZRBK5UNUp+/rpww6v3bVfTGuiug==}
+
+  '@textlint/module-interop@16.2.0':
+    resolution: {integrity: sha512-xx5ZUAcTphjQo+NW2yL5CvxXaXia1jaHdOyw0Wuo06sJDk1fg1ntAIUEOqEtC0HVc+Ymly+wrqqpVRWJ/tvqYA==}
 
   '@textlint/regexp-string-matcher@1.1.1':
     resolution: {integrity: sha512-rrNUCKGKYBrZALotSF8D5A8xD05VHX6kxv0BP805Ig2M73Ha6LK+de31+ZocGm4CO+sikVFYyMCPPJhp7bCXcw==}
@@ -1033,44 +1039,44 @@ packages:
   '@textlint/regexp-string-matcher@2.0.4':
     resolution: {integrity: sha512-wK/RrUO/UsfxKa/Flhu2583n2Om38w4Ds5uh4nMedIX/+wL1uL9FH8vgK9YDlsO4jNkp5LbjTp5XDnQTd1VYPg==}
 
-  '@textlint/resolver@16.1.4':
-    resolution: {integrity: sha512-M7FJvvcdnr9O14Ewq0atVkRo9XWbsDLv9OTT6/2u+2wBdDMhV5r4kF6AdgkbYeZ7HfnXhWWHxLlF3tM2LobMCw==}
+  '@textlint/resolver@16.2.0':
+    resolution: {integrity: sha512-nlEbvma95ZNI4XLs0vginNxEs7vvf7S6xvsoeGGVy0eB2QQarcBCpN1OrwPPM3c57W9h4dgSeJY7ct9Cwg/wAQ==}
 
   '@textlint/source-code-fixer@13.4.1':
     resolution: {integrity: sha512-Sl29f3Tpimp0uVE3ysyJBjxaFTVYLOXiJX14eWCQ/kC5ZhIXGosEbStzkP1n8Urso1rs1W4p/2UemVAm3NH2ng==}
 
-  '@textlint/source-code-fixer@16.1.4':
-    resolution: {integrity: sha512-OK6RLRbZhBcuWW8VQP+jvt9Snkf2Uye9RNGcZqCu5gBpQs8yuISE+GaTHi0c5OIUbVGuw/d3A3Ws7+6aYwA+Iw==}
+  '@textlint/source-code-fixer@16.2.0':
+    resolution: {integrity: sha512-2lN1DRehUvJFvLv+Bagg2XDpzXpX3z2//CgiVPBPkL9eJHhAUqJZBJ1enkANT20zpbyc1tGkVu5XQeoR8235JQ==}
 
   '@textlint/text-to-ast@13.4.1':
     resolution: {integrity: sha512-vCA7uMmbjRv06sEHPbwxTV5iS8OQedC5s7qwmXnWAn2LLWxg4Yp98mONPS1o4D5cPomzYyKNCSfbLwu6yJBUQA==}
 
-  '@textlint/text-to-ast@16.1.4':
-    resolution: {integrity: sha512-ahJMZOVWMXV+62NQopU1SwtL0ei5vutEEC4VDJqhuYkBIBHsMMPuErrL9qas8xLxJbek8QWWMpBlZ5chp4sGFQ==}
+  '@textlint/text-to-ast@16.2.0':
+    resolution: {integrity: sha512-JBJquj8gAc5fQgFT8MKsCDHsvyE185ttQ3HlTHEb3P35jmYlX1g5kgjHs6RYoPLNFlsugkuS2i3K0q0jCokzGA==}
 
   '@textlint/textlint-plugin-markdown@13.4.1':
     resolution: {integrity: sha512-OcLkFKYmbYeGJ0kj2487qcicCYTiE2vJLwfPcUDJrNoMYak5JtvHJfWffck8gON2mEM00DPkHH0UdxZpFjDfeg==}
 
-  '@textlint/textlint-plugin-markdown@16.1.4':
-    resolution: {integrity: sha512-6EyOdPG60e6uG2n9bf5VeqYwek2z6ozlVsFeF4IC5TnjK+xptcO4rAecGU/28/glK3YfR2WvaSdw8N35DjSkJQ==}
+  '@textlint/textlint-plugin-markdown@16.2.0':
+    resolution: {integrity: sha512-xKGwy8c0JnamQPAnhNEf/fG8mU4/KszBV9HRcMEERjoptA9Q4bKM3f9LxORMTRWiWUIzHPkmUHfQaKWpR1hGPQ==}
 
   '@textlint/textlint-plugin-text@13.4.1':
     resolution: {integrity: sha512-z0p5B8WUfTCIRmhjVHFfJv719oIElDDKWOIZei4CyYkfMGo0kq8fkrYBkUR6VZ6gofHwc+mwmIABdUf1rDHzYA==}
 
-  '@textlint/textlint-plugin-text@16.1.4':
-    resolution: {integrity: sha512-2zWV9AQfmWK1WFw7Jn+9qsEE78/seRj53vgSmMntwoAnG5lKoFVsK87MnlMALHvLssvsheSW56RKCycf5G0lLw==}
+  '@textlint/textlint-plugin-text@16.2.0':
+    resolution: {integrity: sha512-n/IWwVs6JLAeSm3MghVGpv5MqiMsJy1zOv44TZKLAoCZ0zSFMyMuYBMJuq6pxbASn7J39uaSRNw4xRTTlwI9qQ==}
 
   '@textlint/types@13.4.1':
     resolution: {integrity: sha512-1ApwQa31sFmiJeJ5yTNFqjbb2D1ICZvIDW0tFSM0OtmQCSDFNcKD3YrrwDBgSokZ6gWQq/FpNjlhi6iETUWt0Q==}
 
-  '@textlint/types@16.1.4':
-    resolution: {integrity: sha512-j2SC12/LpkI1N1P5aSgz0D/s+29iIknUXyq7iotbD+Yfc/T7usiyeO6NlgkrhuEGguHlq3J7CBJtXl/STWQBBA==}
+  '@textlint/types@16.2.0':
+    resolution: {integrity: sha512-KPnxoNKS74oQ2OEi05d6G7gpw+iodOwbT8DaVNr+X68SncK4cWKJHtqyegbjxxcJulxN2RIRt8kqBmGAMlGmzA==}
 
   '@textlint/utils@13.4.1':
     resolution: {integrity: sha512-wX8RT1ejHAPTDmqlzngf0zI5kYoe3QvGDcj+skoTxSv+m/wOs/NyEr92d+ahCP32YqFYzXlqU7aDx2FkULKT+g==}
 
-  '@textlint/utils@16.1.4':
-    resolution: {integrity: sha512-V2YipSwf94TmY61gwZId6Au1C2uZCsKPC8LmDPLK5ajg4MJpA1pX61Q6dyhU0lJMh58/A8uUJAIKVgY6i6fgWg==}
+  '@textlint/utils@16.2.0':
+    resolution: {integrity: sha512-kF3+RUXaY1GgEO/bf9vQkiGLTiJib4ylGv/qfb9xX28wOcn/krzYjtvUfALuz/b7J/MmPnqagF0NYA+OXEemZQ==}
 
   '@tsrs/darwin-arm64@7.1.0-beta.tsrs2':
     resolution: {integrity: sha512-VMsXBPFD0SO5p7XrXhLutPmnpHc4kMIt7uztBJoHr/5Jd6qC8eH/TomobdPGugw27U3uiW2wJDqYjqYq5fxoCA==}
@@ -2891,8 +2897,8 @@ packages:
   textlint-util-to-string@3.3.6:
     resolution: {integrity: sha512-RAv7PRb9VEHq9m4aNFHAjHLXbPLeLQF0EZ1MtuDknAOXUTLO+N7if0uhYZjFlY86N9stPNulgp+Qw36Umb5VRw==}
 
-  textlint@16.1.4:
-    resolution: {integrity: sha512-UKD08uYc068OpYipwVlfr1quuuWgLaQHVvpVH9F8gmTIW9r/ye2l4BqgCzo54wVqnCFrH1j7Id9wx99FfiMsqQ==}
+  textlint@16.2.0:
+    resolution: {integrity: sha512-8z/JV2TK4deOgkg346fix7ZMivTVsTb6/2qG31+y6xF+3DATh/4pqAVIThnUwCt6orAjqtzSsxtSIhfimFJ7Dg==}
     engines: {node: '>=22.12.0'}
     hasBin: true
 
@@ -3517,6 +3523,8 @@ snapshots:
 
   '@textlint/ast-node-types@16.1.4': {}
 
+  '@textlint/ast-node-types@16.2.0': {}
+
   '@textlint/ast-tester@13.4.1':
     dependencies:
       '@textlint/ast-node-types': 13.4.1
@@ -3524,9 +3532,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@textlint/ast-tester@16.1.4':
+  '@textlint/ast-tester@16.2.0':
     dependencies:
-      '@textlint/ast-node-types': 16.1.4
+      '@textlint/ast-node-types': 16.2.0
       debug: 4.4.3
     transitivePeerDependencies:
       - supports-color
@@ -3535,30 +3543,30 @@ snapshots:
     dependencies:
       '@textlint/ast-node-types': 13.4.1
 
-  '@textlint/ast-traverse@16.1.4':
+  '@textlint/ast-traverse@16.2.0':
     dependencies:
-      '@textlint/ast-node-types': 16.1.4
+      '@textlint/ast-node-types': 16.2.0
 
-  '@textlint/config-loader@16.1.4':
+  '@textlint/config-loader@16.2.0':
     dependencies:
-      '@textlint/kernel': 16.1.4
-      '@textlint/module-interop': 16.1.4
-      '@textlint/resolver': 16.1.4
-      '@textlint/types': 16.1.4
-      '@textlint/utils': 16.1.4
+      '@textlint/kernel': 16.2.0
+      '@textlint/module-interop': 16.2.0
+      '@textlint/resolver': 16.2.0
+      '@textlint/types': 16.2.0
+      '@textlint/utils': 16.2.0
       rc-config-loader: 4.2.0
     transitivePeerDependencies:
       - supports-color
 
   '@textlint/feature-flag@13.4.1': {}
 
-  '@textlint/feature-flag@16.1.4': {}
+  '@textlint/feature-flag@16.2.0': {}
 
-  '@textlint/fixer-formatter@16.1.4':
+  '@textlint/fixer-formatter@16.2.0':
     dependencies:
-      '@textlint/module-interop': 16.1.4
-      '@textlint/resolver': 16.1.4
-      '@textlint/types': 16.1.4
+      '@textlint/module-interop': 16.2.0
+      '@textlint/resolver': 16.2.0
+      '@textlint/types': 16.2.0
       debug: 4.4.3
       diff: 8.0.4
     transitivePeerDependencies:
@@ -3579,25 +3587,25 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@textlint/kernel@16.1.4':
+  '@textlint/kernel@16.2.0':
     dependencies:
-      '@textlint/ast-node-types': 16.1.4
-      '@textlint/ast-tester': 16.1.4
-      '@textlint/ast-traverse': 16.1.4
-      '@textlint/feature-flag': 16.1.4
-      '@textlint/source-code-fixer': 16.1.4
-      '@textlint/types': 16.1.4
-      '@textlint/utils': 16.1.4
+      '@textlint/ast-node-types': 16.2.0
+      '@textlint/ast-tester': 16.2.0
+      '@textlint/ast-traverse': 16.2.0
+      '@textlint/feature-flag': 16.2.0
+      '@textlint/source-code-fixer': 16.2.0
+      '@textlint/types': 16.2.0
+      '@textlint/utils': 16.2.0
       debug: 4.4.3
       fast-equals: 4.0.3
     transitivePeerDependencies:
       - supports-color
 
-  '@textlint/linter-formatter@16.1.4':
+  '@textlint/linter-formatter@16.2.0':
     dependencies:
-      '@textlint/module-interop': 16.1.4
-      '@textlint/resolver': 16.1.4
-      '@textlint/types': 16.1.4
+      '@textlint/module-interop': 16.2.0
+      '@textlint/resolver': 16.2.0
+      '@textlint/types': 16.2.0
       debug: 4.4.3
       js-yaml: 5.6.0
     transitivePeerDependencies:
@@ -3617,11 +3625,13 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@textlint/markdown-to-ast@16.1.4':
+  '@textlint/markdown-to-ast@16.2.0':
     dependencies:
-      '@textlint/ast-node-types': 16.1.4
+      '@textlint/ast-node-types': 16.2.0
 
   '@textlint/module-interop@16.1.4': {}
+
+  '@textlint/module-interop@16.2.0': {}
 
   '@textlint/regexp-string-matcher@1.1.1':
     dependencies:
@@ -3634,7 +3644,7 @@ snapshots:
 
   '@textlint/regexp-string-matcher@2.0.4': {}
 
-  '@textlint/resolver@16.1.4': {}
+  '@textlint/resolver@16.2.0': {}
 
   '@textlint/source-code-fixer@13.4.1':
     dependencies:
@@ -3643,9 +3653,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@textlint/source-code-fixer@16.1.4':
+  '@textlint/source-code-fixer@16.2.0':
     dependencies:
-      '@textlint/types': 16.1.4
+      '@textlint/types': 16.2.0
       debug: 4.4.3
     transitivePeerDependencies:
       - supports-color
@@ -3654,9 +3664,9 @@ snapshots:
     dependencies:
       '@textlint/ast-node-types': 13.4.1
 
-  '@textlint/text-to-ast@16.1.4':
+  '@textlint/text-to-ast@16.2.0':
     dependencies:
-      '@textlint/ast-node-types': 16.1.4
+      '@textlint/ast-node-types': 16.2.0
 
   '@textlint/textlint-plugin-markdown@13.4.1':
     dependencies:
@@ -3664,31 +3674,31 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@textlint/textlint-plugin-markdown@16.1.4':
+  '@textlint/textlint-plugin-markdown@16.2.0':
     dependencies:
-      '@textlint/markdown-to-ast': 16.1.4
-      '@textlint/types': 16.1.4
+      '@textlint/markdown-to-ast': 16.2.0
+      '@textlint/types': 16.2.0
 
   '@textlint/textlint-plugin-text@13.4.1':
     dependencies:
       '@textlint/text-to-ast': 13.4.1
 
-  '@textlint/textlint-plugin-text@16.1.4':
+  '@textlint/textlint-plugin-text@16.2.0':
     dependencies:
-      '@textlint/text-to-ast': 16.1.4
-      '@textlint/types': 16.1.4
+      '@textlint/text-to-ast': 16.2.0
+      '@textlint/types': 16.2.0
 
   '@textlint/types@13.4.1':
     dependencies:
       '@textlint/ast-node-types': 13.4.1
 
-  '@textlint/types@16.1.4':
+  '@textlint/types@16.2.0':
     dependencies:
-      '@textlint/ast-node-types': 16.1.4
+      '@textlint/ast-node-types': 16.2.0
 
   '@textlint/utils@13.4.1': {}
 
-  '@textlint/utils@16.1.4': {}
+  '@textlint/utils@16.2.0': {}
 
   '@tsrs/darwin-arm64@7.1.0-beta.tsrs2':
     optional: true
@@ -5752,20 +5762,20 @@ snapshots:
       structured-source: 4.0.0
       unified: 8.4.2
 
-  textlint@16.1.4:
+  textlint@16.2.0:
     dependencies:
       '@modelcontextprotocol/server': 2.6.0
-      '@textlint/config-loader': 16.1.4
-      '@textlint/feature-flag': 16.1.4
-      '@textlint/fixer-formatter': 16.1.4
-      '@textlint/kernel': 16.1.4
-      '@textlint/linter-formatter': 16.1.4
-      '@textlint/module-interop': 16.1.4
-      '@textlint/resolver': 16.1.4
-      '@textlint/textlint-plugin-markdown': 16.1.4
-      '@textlint/textlint-plugin-text': 16.1.4
-      '@textlint/types': 16.1.4
-      '@textlint/utils': 16.1.4
+      '@textlint/config-loader': 16.2.0
+      '@textlint/feature-flag': 16.2.0
+      '@textlint/fixer-formatter': 16.2.0
+      '@textlint/kernel': 16.2.0
+      '@textlint/linter-formatter': 16.2.0
+      '@textlint/module-interop': 16.2.0
+      '@textlint/resolver': 16.2.0
+      '@textlint/textlint-plugin-markdown': 16.2.0
+      '@textlint/textlint-plugin-text': 16.2.0
+      '@textlint/types': 16.2.0
+      '@textlint/utils': 16.2.0
       debug: 4.4.3
       file-entry-cache: 10.1.4
       glob: 13.0.7
