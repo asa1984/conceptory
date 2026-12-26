@@ -9,7 +9,7 @@ rust-version = "1.99.0"
 license = "MIT"
 
 [workspace.dependencies]
-ammonia = "=4.2.6"
+ammonia = "=4.2.7"
 axum = { version = "=0.8.9", default-features = false, features = [
   "http1",
   "json",
