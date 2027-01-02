@@ -78,7 +78,7 @@ let
       preFixup = ''
         rm -rf "$storePath/v11/links"
       '';
-      hash = "sha256-3rBLLhZcnTy03h9DYVum9XqztJX3/aST4tJIznZDMIc=";
+      hash = "sha256-Rp20rYxjgglf06NNM1EjKzh7Jwt44sHobW3fJFQNc+E=";
     };
     nativeBuildInputs = [
       pkgs.nodejs_26
