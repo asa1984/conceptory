@@ -47,8 +47,11 @@ const files: Record<string, string> = {
     'import { lint } from "@asa1984/conceptory/lint";',
     'import { test } from "@asa1984/conceptory/test";',
     'import { defineConfig } from "vite-plus";',
+    'import type { UserConfig } from "vite-plus";',
     "",
-    "export default defineConfig({ lint, fmt, test });",
+    "const config: UserConfig = defineConfig({ lint, fmt, test });",
+    "",
+    "export default config;",
     "",
   ].join("\n"),
   ".textlintrc.yaml": [

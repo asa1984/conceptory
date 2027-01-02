@@ -1,6 +1,7 @@
 import { defineConfig } from "vite-plus";
+import type { UserConfig } from "vite-plus";
 
-export default defineConfig({
+const config: UserConfig = defineConfig({
   pack: {
     entry: {
       lint: "src/lint.ts",
@@ -18,3 +19,5 @@ export default defineConfig({
     },
   },
 });
+
+export default config;
